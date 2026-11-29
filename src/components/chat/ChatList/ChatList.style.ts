@@ -20,6 +20,9 @@ export const useChatListStyle = createStyles((colors, isDark) => ({
     fontWeight: '500',
     color: colors.textSecondary
   },
+  separatorTextAfterMarker: {
+    marginTop: 0
+  },
   // Its time always sits right above it, the gap is kept below, as much as
   // above the time
   emotionView: {

@@ -292,8 +292,18 @@ export const ChatList = ({
     const hasSeparator =
       value.type === MessageType.Emotion ||
       shouldShowChatSeparator(value.time, messages[index + 1]?.time);
+    // Right under the last read marker, its room is already there
+    const afterMarker =
+      lastReadMarker?.aboveId === value.id ||
+      (!!messages[index + 1] &&
+        lastReadMarker?.belowId === messages[index + 1].id);
     const separator = hasSeparator && (
-      <Text style={ChatListStyle.separatorText}>
+      <Text
+        style={[
+          ChatListStyle.separatorText,
+          afterMarker && ChatListStyle.separatorTextAfterMarker
+        ]}
+      >
         {getChatSeparatorTime(value.time)}
       </Text>
     );

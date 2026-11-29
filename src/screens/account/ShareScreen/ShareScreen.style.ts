@@ -34,13 +34,16 @@ export const useShareScreenStyle = createStyles((colors, isDark) => ({
   addMessageButton: {
     marginTop: 52,
     // Takes back the room above, so the emotion and the row stay where they
-    // were
-    marginBottom: -44
+    // were. Adds up to the same 30 as the note input, so nothing jumps when
+    // one turns into the other
+    marginBottom: -39
   },
   addMessageText: {
     fontSize: 14,
+    lineHeight: 17,
     fontWeight: '700',
-    color: colors.accent
+    // Blue in dark mode too, the white accent doesn't read as a button
+    color: COLORS.BUTTON_BLUE
   },
   // In the button's place, a field like the other inputs. Takes back the room
   // above like the button, so the emotion moves as little as possible
@@ -49,11 +52,14 @@ export const useShareScreenStyle = createStyles((colors, isDark) => ({
     maxHeight: 110,
     marginTop: 24,
     marginBottom: -36,
+    // A fixed single line, so its height matches the button's room
+    minHeight: 42,
     paddingTop: 11,
     paddingBottom: 11,
     paddingHorizontal: 14,
     borderRadius: 12,
     fontSize: 16,
+    lineHeight: 20,
     color: colors.text,
     backgroundColor: colors.surface
   },

@@ -217,7 +217,7 @@ export const ShareScreen = (): JSX.Element => {
               onPress={() => setEditingNote(true)}
               style={ShareScreenStyle.addMessageButton}
             >
-              <Text style={ShareScreenStyle.addMessageText}>Add note</Text>
+              <Text style={ShareScreenStyle.addMessageText}>Add message</Text>
             </Pressable>
           )}
         </EmotionSlider>

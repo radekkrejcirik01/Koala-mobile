@@ -29,7 +29,8 @@ export const useSupportOverlayStyle = createStyles((colors) => ({
     width: 72,
     height: 72,
     borderRadius: 36,
-    backgroundColor: colors.card,
+    // White in dark mode too, it stands out over the dimmed chat
+    backgroundColor: COLORS.WHITE,
     alignItems: 'center',
     justifyContent: 'center',
     elevation: 5,
