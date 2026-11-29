@@ -53,16 +53,16 @@ export const useChatListStyle = createStyles((colors, isDark) => ({
     marginVertical: 24,
     paddingHorizontal: 8
   },
-  // White on dark, the purple gets lost on the brown background
+  // White on dark, the purple gets lost on the dark background
   lastReadLine: {
     flex: 1,
     height: StyleSheet.hairlineWidth,
-    backgroundColor: isDark ? COLORS.WHITE : COLORS.PURPLE,
+    backgroundColor: isDark ? colors.text : COLORS.PURPLE,
     opacity: 0.5
   },
   lastReadText: {
     fontSize: 12,
     fontWeight: '500',
-    color: isDark ? COLORS.WHITE : COLORS.PURPLE
+    color: isDark ? colors.text : COLORS.PURPLE
   }
 }));

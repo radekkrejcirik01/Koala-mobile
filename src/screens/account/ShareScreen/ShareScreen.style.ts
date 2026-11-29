@@ -26,7 +26,7 @@ export const useShareScreenStyle = createStyles((colors, isDark) => ({
     fontSize: 24,
     fontWeight: '600',
     textAlign: 'center',
-    // White on dark, the beige-grey looks dull on the brown background
+    // White on dark, the beige-grey looks dull on the dark background
     color: isDark ? COLORS.WHITE : colors.textTertiary
   },
   // Halfway between the emotion's message and the row of emotions under it,

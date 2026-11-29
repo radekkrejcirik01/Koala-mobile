@@ -28,7 +28,7 @@ export const useFirstScreenStyle = createStyles((colors, isDark) => ({
     lineHeight: 22,
     fontWeight: '500',
     textAlign: 'center',
-    // White on dark, the beige-grey looks dull on the brown background
+    // White on dark, the beige-grey looks dull on the dark background
     color: isDark ? COLORS.WHITE : colors.textTertiary
   }
 }));

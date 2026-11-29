@@ -32,8 +32,8 @@ export const useAuthInputStyle = createStyles((colors, isDark) => ({
     fontWeight: '500',
     color: colors.textTertiary
   },
-  // White on dark, the red gets lost on the brown background
+  // White on dark, the red gets lost on the dark background
   errorMessage: {
-    color: isDark ? COLORS.WHITE : COLORS.EMOTION_MISERABLE
+    color: isDark ? colors.text : COLORS.EMOTION_MISERABLE
   }
 }));

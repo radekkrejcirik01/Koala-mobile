@@ -46,7 +46,7 @@ export const useProfileItemStyle = createStyles((colors, isDark) => ({
     fontSize: 15,
     color: colors.textTertiary
   },
-  // Stronger on dark, the white arrow is faint on the brown at 40%
+  // Stronger on dark, the white arrow is faint on the dark at 40%
   chevron: {
     opacity: isDark ? 0.7 : 0.4,
     transform: [{ rotate: '180deg' }]

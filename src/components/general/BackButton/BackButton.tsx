@@ -19,7 +19,7 @@ export const BackButton = (): JSX.Element => {
       onPress={navigateBack}
       style={BackButtonStyle.container}
     >
-      {/* The grey arrow looks muddy on the brown background */}
+      {/* The grey arrow looks muddy on the dark background */}
       <Icon
         name={IconEnum.BACK}
         size={23}

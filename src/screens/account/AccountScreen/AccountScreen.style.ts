@@ -1,7 +1,7 @@
 import COLORS from '@constants/COLORS';
 import { createStyles } from '@utils/general/createStyles';
 
-export const useAccountScreenStyle = createStyles((_colors, isDark) => ({
+export const useAccountScreenStyle = createStyles((colors, isDark) => ({
   container: {
     flex: 1
   },
@@ -20,7 +20,7 @@ export const useAccountScreenStyle = createStyles((_colors, isDark) => ({
   logoutText: {
     fontSize: 16,
     fontWeight: '600',
-    // White on dark, the red disappears on the brown card
-    color: isDark ? COLORS.WHITE : COLORS.NOTIFICATION_DOT
+    // White on dark, the red disappears on the dark card
+    color: isDark ? colors.text : COLORS.NOTIFICATION_DOT
   }
 }));

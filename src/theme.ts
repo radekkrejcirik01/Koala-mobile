@@ -48,24 +48,24 @@ const LIGHT_COLORS: ThemeColors = {
   error: '#B00020'
 };
 
-// One dark beige background for every background choice, the splash screen's
-// #966c4a, with lighter warm browns and cream text on top
+// One warm dark cocoa background for every background choice, the splash
+// screen's #322720, with lighter cocoa cards and warm greys
 const DARK_COLORS: ThemeColors = {
   primary: '#bb86fc',
-  // White, the blue gets lost on the brown background
+  // White links, checkmarks and outlines on dark
   accent: COLORS.WHITE,
-  background: '#966c4a',
-  surface: '#a47651',
+  background: '#322720',
+  surface: '#40342b',
   surface_200: '#ffffff1a',
   surface_300: '#ffffff33',
-  card: '#a47651',
-  bubble: '#ad7f59',
-  quote: '#9d714d',
-  text: '#fdf8ef',
-  textSecondary: '#f0e4cf',
-  textTertiary: '#e6d6ba',
-  placeholder: '#d8c6a8',
-  border: '#b58b69',
+  card: '#40342b',
+  bubble: '#4e4036',
+  quote: '#40342b',
+  text: COLORS.WHITE,
+  textSecondary: '#c6bdb3',
+  textTertiary: '#aa9e92',
+  placeholder: '#81756a',
+  border: '#5e5045',
   error: '#cf6679'
 };
 

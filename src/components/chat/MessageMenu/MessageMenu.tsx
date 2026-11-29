@@ -58,11 +58,11 @@ export const MessageMenu = ({
   tintColor = COLORS.PURPLE
 }: MessageMenuProps): JSX.Element | null => {
   const MessageMenuStyle = useMessageMenuStyle();
-  const { isDark } = useTheme();
-  // White icons on dark, the theme colors and the red get lost on the brown card
+  const { theme, isDark } = useTheme();
+  // White icons on dark, the theme colors and the red get lost on the dark card
   const getIconColor = (destructive?: boolean): string => {
     if (isDark) {
-      return COLORS.WHITE;
+      return theme.colors.text;
     }
     return destructive ? DESTRUCTIVE : tintColor;
   };

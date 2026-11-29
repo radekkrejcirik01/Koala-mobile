@@ -2,8 +2,8 @@ import { StyleSheet } from 'react-native';
 import COLORS from '@constants/COLORS';
 import { createStyles } from '@utils/general/createStyles';
 
-// The iOS system red, for Delete. White on dark, the red disappears on the
-// brown card
+// The iOS system red, for Delete. White on dark, the red disappears
+// on the dark card
 export const DESTRUCTIVE = '#ff3b30';
 
 // A soft wide shadow, the cards float over the light dim
@@ -85,7 +85,7 @@ export const useMessageMenuStyle = createStyles((colors, isDark) => ({
     color: colors.text
   },
   destructiveText: {
-    color: isDark ? COLORS.WHITE : DESTRUCTIVE
+    color: isDark ? colors.text : DESTRUCTIVE
   },
   // A caption under the card, readable on the dim over a light chat
   time: {

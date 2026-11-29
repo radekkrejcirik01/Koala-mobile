@@ -1,7 +1,7 @@
 import COLORS from '@constants/COLORS';
 import { createStyles } from '@utils/general/createStyles';
 
-export const useChatItemStyle = createStyles((colors) => ({
+export const useChatItemStyle = createStyles((colors, isDark) => ({
   // Padding rather than margin, so the room between rows can be tapped too
   container: {
     paddingVertical: 12,
@@ -26,7 +26,7 @@ export const useChatItemStyle = createStyles((colors) => ({
   },
   titleText: {
     fontSize: 15,
-    color: colors.textSecondary,
+    color: isDark ? colors.text : colors.textSecondary,
     fontWeight: '500'
   },
   messageView: {

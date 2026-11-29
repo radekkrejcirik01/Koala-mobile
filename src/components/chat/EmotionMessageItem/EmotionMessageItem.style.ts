@@ -35,7 +35,7 @@ export const useEmotionMessageItemStyle = createStyles((colors, isDark) => ({
   },
   // Stays near white on dark too, so waiting for support stands out
   badgeWhite: {
-    backgroundColor: isDark ? colors.text : colors.card
+    backgroundColor: isDark ? COLORS.WHITE : colors.card
   },
   emojiText: {
     color: colors.text,

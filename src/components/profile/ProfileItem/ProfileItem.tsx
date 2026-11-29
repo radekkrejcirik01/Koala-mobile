@@ -19,9 +19,9 @@ export const ProfileItem = ({
 }: ProfileItemProps): JSX.Element => {
   const ProfileItemStyle = useProfileItemStyle();
   const theme = useTheme();
-  // White on dark, the red disappears on the brown card
+  // White on dark, the red disappears on the dark card
   const destructiveColor = theme.isDark
-    ? COLORS.WHITE
+    ? theme.theme.colors.text
     : COLORS.NOTIFICATION_DOT;
   return (
     <TouchableOpacity
@@ -65,8 +65,8 @@ export const ProfileItem = ({
           <Icon
             name={IconEnum.BACK}
             size={14}
-            // The grey arrow looks muddy on the brown background
-            color={theme.isDark ? COLORS.WHITE : undefined}
+            // The grey arrow looks muddy on the dark background
+            color={theme.isDark ? theme.theme.colors.text : undefined}
             style={ProfileItemStyle.chevron}
           />
         )}
