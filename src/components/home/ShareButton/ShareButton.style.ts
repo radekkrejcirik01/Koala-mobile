@@ -5,9 +5,9 @@ import COLORS from '@constants/COLORS';
 
 export const ShareButtonStyle = StyleSheet.create({
   container: {
-    width: 76,
-    height: 76,
-    borderRadius: 38,
+    width: 68,
+    height: 68,
+    borderRadius: 34,
     backgroundColor: COLORS.WHITE,
     alignItems: 'center',
     justifyContent: 'center',
@@ -18,6 +18,6 @@ export const ShareButtonStyle = StyleSheet.create({
     shadowRadius: 3.84
   },
   emoji: {
-    fontSize: 34
+    fontSize: 30
   }
 });

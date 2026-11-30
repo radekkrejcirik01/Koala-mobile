@@ -10,10 +10,16 @@ export const useHomeScreenStyle = createStyles((colors) => ({
     right: 0,
     bottom: 0
   },
-  // Floats centered over the bottom of the list
+  // Lined up with the header's add friend button
+  analyticsButton: {
+    position: 'absolute',
+    left: 30
+  },
+  // Floats over the bottom of the list, lined up with the header's
+  // profile photo
   buttonsRow: {
     position: 'absolute',
-    alignSelf: 'center',
+    right: 30,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 20
@@ -28,6 +34,6 @@ export const useHomeScreenStyle = createStyles((colors) => ({
   },
   listContainer: {
     paddingTop: 0,
-    paddingBottom: 152
+    paddingBottom: 190
   }
 }));

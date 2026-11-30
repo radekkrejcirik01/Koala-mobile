@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react';
+import React, { useCallback } from 'react';
 import { Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ProgressiveBlurView } from '@sbaiahmed1/react-native-blur';
@@ -8,7 +8,9 @@ import { useNavigation } from '@hooks/useNavigation';
 import { useTheme } from '@hooks/useTheme';
 import { HomeHeader } from '@components/home/HomeHeader/HomeHeader';
 import { ShareButton } from '@components/home/ShareButton/ShareButton';
-import { WeekMood } from '@components/home/WeekMood/WeekMood';
+import { AnalyticsButton } from '@components/home/AnalyticsButton/AnalyticsButton';
+import { ANALYTICS_BUTTON_SIZE } from '@components/home/AnalyticsButton/AnalyticsButton.style';
+import { TodayDate } from '@components/home/TodayDate/TodayDate';
 import { ChatsList } from '@components/chats/ChatsList/ChatsList';
 import { NotificationsService } from '@utils/general/NotificationsService';
 import { MessagingService } from '@utils/general/MessagingService';
@@ -17,7 +19,7 @@ import { AccountStackNavigatorEnum } from '@navigation/StackNavigators/account/A
 import { useHomeScreenStyle } from '@screens/account/HomeScreen/HomeScreen.style';
 
 // The share button, keep in sync with its style
-const BUTTON_SIZE = 76;
+const BUTTON_SIZE = 68;
 
 export const HomeScreen = (): React.JSX.Element => {
   useNotifications();
@@ -33,14 +35,6 @@ export const HomeScreen = (): React.JSX.Element => {
     MessagingService.initMessaging().catch();
   });
 
-  // Bumped on pull to refresh, so the week loads again too
-  const [reloadKey, setReloadKey] = useState<number>(0);
-
-  const onRefresh = useCallback(() => {
-    NotificationsService.getUnseenInvites();
-    setReloadKey((value) => value + 1);
-  }, []);
-
   const onPressAnalytics = useCallback(() => {
     navigateTo(AccountStackNavigatorEnum.AnalyticsScreen);
   }, [navigateTo]);
@@ -49,19 +43,14 @@ export const HomeScreen = (): React.JSX.Element => {
     navigateTo(AccountStackNavigatorEnum.ShareStack);
   }, [navigateTo]);
 
-  const buttonsBottom = (bottom || 20) + 22;
+  const buttonsBottom = (bottom || 20) + 60;
 
   return (
     <View style={[HomeScreenStyle.container, { marginTop: top || 10 }]}>
       <HomeHeader />
       <ChatsList
-        onRefresh={onRefresh}
-        header={
-          <>
-            <WeekMood reloadKey={reloadKey} onPress={onPressAnalytics} />
-            <Text style={HomeScreenStyle.sectionTitle}>Chats</Text>
-          </>
-        }
+        onRefresh={NotificationsService.getUnseenInvites}
+        header={<Text style={HomeScreenStyle.sectionTitle}>Chats</Text>}
         // The last chat scrolls clear of the share button
         contentContainerStyle={HomeScreenStyle.listContainer}
       />
@@ -78,12 +67,22 @@ export const HomeScreen = (): React.JSX.Element => {
         pointerEvents="none"
         style={[
           HomeScreenStyle.blur,
-          { height: buttonsBottom + BUTTON_SIZE + 100 }
+          { height: buttonsBottom + BUTTON_SIZE + 67 }
+        ]}
+      />
+      {/* Bottom left, centered on the bigger share button */}
+      <AnalyticsButton
+        onPress={onPressAnalytics}
+        style={[
+          HomeScreenStyle.analyticsButton,
+          { bottom: buttonsBottom + (BUTTON_SIZE - ANALYTICS_BUTTON_SIZE) / 2 }
         ]}
       />
       <View style={[HomeScreenStyle.buttonsRow, { bottom: buttonsBottom }]}>
         <ShareButton onPress={onPressShare} />
       </View>
+      {/* Under the share button */}
+      <TodayDate style={{ bottom: (bottom || 20) + 10 }} />
     </View>
   );
 };
