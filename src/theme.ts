@@ -1,7 +1,6 @@
 import COLORS from '@constants/COLORS';
 
 export interface ThemeColors {
-  primary: string;
   // Links, checkmarks, selected outlines and the text cursor
   accent: string;
   background: string;
@@ -31,7 +30,6 @@ export interface Theme {
 }
 
 const LIGHT_COLORS: ThemeColors = {
-  primary: '#6200ee',
   accent: COLORS.BUTTON_BLUE,
   background: COLORS.WHITE,
   surface: '#f5f5f5',
@@ -51,7 +49,6 @@ const LIGHT_COLORS: ThemeColors = {
 // One blue violet grey background for every background choice, like the
 // splash screen, with lighter blue violet greys for cards and text
 const DARK_COLORS: ThemeColors = {
-  primary: '#bb86fc',
   // White links, checkmarks and outlines on dark
   accent: COLORS.WHITE,
   background: '#2f2f46',

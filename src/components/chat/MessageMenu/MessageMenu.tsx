@@ -59,13 +59,10 @@ export const MessageMenu = ({
 }: MessageMenuProps): JSX.Element | null => {
   const MessageMenuStyle = useMessageMenuStyle();
   const { theme, isDark } = useTheme();
-  // White icons on dark, the theme colors and the red get lost on the dark card
-  const getIconColor = (destructive?: boolean): string => {
-    if (isDark) {
-      return theme.colors.text;
-    }
-    return destructive ? DESTRUCTIVE : tintColor;
-  };
+  // Icons in the text color, the chat theme's color only marks the picked
+  // reaction. Delete stays red on light, on the dark card it gets lost
+  const getIconColor = (destructive?: boolean): string =>
+    destructive && !isDark ? DESTRUCTIVE : theme.colors.text;
   const insets = useSafeAreaInsets();
 
   // A light tint of the chat theme's color, every theme's is a #rrggbb hex
