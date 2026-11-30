@@ -42,8 +42,9 @@ export const useShareScreenStyle = createStyles((colors, isDark) => ({
     fontSize: 14,
     lineHeight: 17,
     fontWeight: '700',
-    // Blue in dark mode too, the white accent doesn't read as a button
-    color: COLORS.BUTTON_BLUE
+    // Soft white on dark, blue on the light backgrounds where white wouldn't
+    // show
+    color: isDark ? colors.textSecondary : COLORS.BUTTON_BLUE
   },
   // In the button's place, a field like the other inputs. Takes back the room
   // above like the button, so the emotion moves as little as possible
