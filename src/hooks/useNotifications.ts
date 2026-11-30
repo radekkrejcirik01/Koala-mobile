@@ -23,11 +23,14 @@ export const useNotifications = () => {
           const currentScreen = getCurrentRouteName();
           if (
             remoteMessage &&
-            currentScreen !== AccountStackNavigatorEnum.ChatScreen &&
-            currentScreen !== AccountStackNavigatorEnum.ChatsScreen
+            currentScreen !== AccountStackNavigatorEnum.ChatScreen
           ) {
-            // A data only push has nothing to show
-            if (remoteMessage.notification) {
+            // A data only push has nothing to show, Home already lists the
+            // message but keeps its unread count fresh
+            if (
+              remoteMessage.notification &&
+              currentScreen !== AccountStackNavigatorEnum.HomeScreen
+            ) {
               Toast.show({
                 type: 'success',
                 text1: remoteMessage.notification.title,

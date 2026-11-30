@@ -1,6 +1,5 @@
 import React, { useCallback, useRef, useState } from 'react';
 import { RefreshControl, Text, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useFocusEffect } from '@react-navigation/native';
 import { useSelector } from 'react-redux';
 import { HapticFeedbackTypes, trigger } from 'react-native-haptic-feedback';
@@ -11,21 +10,22 @@ import { NotificationsService } from '@utils/general/NotificationsService';
 import { LiveService } from '@utils/general/LiveService';
 import { ResponseChatsGetInterface } from '@interfaces/response/Response.interface';
 import { ChatInterface } from '@interfaces/general.interface';
-import { useChatsScreenStyle } from '@screens/account/ChatsScreen/ChatsScreen.style';
+import { ChatsListProps } from '@components/chats/ChatsList/ChatsList.props';
+import { useChatsListStyle } from '@components/chats/ChatsList/ChatsList.style';
 import { ChatItem } from '@components/chats/ChatItem/ChatItem';
 import { AccountStackNavigatorEnum } from '@navigation/StackNavigators/account/AccountStackNavigator.enum';
 import { RootStackNavigatorEnum } from '@navigation/RootNavigator/RootStackNavigator.enum';
-import { AddButton } from '@components/general/AddButton/AddButton';
-import { ScreenHeader } from '@components/general/ScreenHeader/ScreenHeader';
 import { Loader } from '@components/general/Loader/Loader';
 import { PAGE_SIZE } from '@constants/PAGE_SIZE';
 import { ReducerProps } from '@store/index/index.props';
 import { LiveEventType } from '@enums/LiveEventType';
 import { ChatActivityType } from '@enums/ChatActivityType';
 
-export const ChatsScreen = (): React.JSX.Element => {
-  const ChatsScreenStyle = useChatsScreenStyle();
-  const { top } = useSafeAreaInsets();
+export const ChatsList = ({
+  onRefresh,
+  contentContainerStyle
+}: ChatsListProps): React.JSX.Element => {
+  const ChatsListStyle = useChatsListStyle();
   const { navigateTo } = useNavigation(RootStackNavigatorEnum.AccountStack);
 
   const { id: userId } = useSelector((state: ReducerProps) => state.user.user);
@@ -167,17 +167,7 @@ export const ChatsScreen = (): React.JSX.Element => {
   }, [chats, loadChats]);
 
   return (
-    <View
-      style={[ChatsScreenStyle.container, { paddingTop: Math.max(top - 6, 0) }]}
-    >
-      <ScreenHeader
-        title="Chats"
-        rightComponent={
-          <AddButton
-            onPress={() => navigateTo(AccountStackNavigatorEnum.FriendsScreen)}
-          />
-        }
-      />
+    <View style={ChatsListStyle.container}>
       <FlashList
         data={chats}
         renderItem={renderItem}
@@ -185,7 +175,10 @@ export const ChatsScreen = (): React.JSX.Element => {
         keyExtractor={(item) => item.id.toString()}
         onEndReached={onEndReached}
         maintainVisibleContentPosition={{ disabled: true }}
-        contentContainerStyle={ChatsScreenStyle.listContainer}
+        contentContainerStyle={[
+          ChatsListStyle.listContainer,
+          contentContainerStyle
+        ]}
         showsVerticalScrollIndicator={false}
         refreshControl={
           <RefreshControl
@@ -196,13 +189,14 @@ export const ChatsScreen = (): React.JSX.Element => {
               setTimeout(() => {
                 setRefreshing(false);
                 loadChats();
+                onRefresh?.();
               }, 750);
             }}
           />
         }
         ListEmptyComponent={
           loaded ? (
-            <Text style={ChatsScreenStyle.listEmptyText}>No messages yet</Text>
+            <Text style={ChatsListStyle.listEmptyText}>No messages yet</Text>
           ) : null
         }
       />

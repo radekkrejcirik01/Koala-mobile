@@ -48,24 +48,24 @@ const LIGHT_COLORS: ThemeColors = {
   error: '#B00020'
 };
 
-// One warm dark cocoa background for every background choice, the splash
-// screen's #322720, with lighter cocoa cards and warm greys
+// One blue violet grey background for every background choice, like the
+// splash screen, with lighter blue violet greys for cards and text
 const DARK_COLORS: ThemeColors = {
   primary: '#bb86fc',
   // White links, checkmarks and outlines on dark
   accent: COLORS.WHITE,
-  background: '#322720',
-  surface: '#40342b',
+  background: '#2f2f46',
+  surface: '#3b3b54',
   surface_200: '#ffffff1a',
   surface_300: '#ffffff33',
-  card: '#40342b',
-  bubble: '#4e4036',
-  quote: '#40342b',
+  card: '#3b3b54',
+  bubble: '#474762',
+  quote: '#3b3b54',
   text: COLORS.WHITE,
-  textSecondary: '#c6bdb3',
-  textTertiary: '#aa9e92',
-  placeholder: '#81756a',
-  border: '#5e5045',
+  textSecondary: '#d0d0e1',
+  textTertiary: '#acacc3',
+  placeholder: '#8787a1',
+  border: '#5a5a77',
   error: '#cf6679'
 };
 
@@ -76,7 +76,5 @@ const light = (background: string): Theme => ({
 
 export const lightTheme = light(COLORS.WHITE);
 export const beigeTheme = light(COLORS.BEIGE);
-export const greenTheme = light(COLORS.GREEN);
-export const blueTheme = light(COLORS.BLUE);
 
 export const darkTheme: Theme = { dark: true, colors: DARK_COLORS };

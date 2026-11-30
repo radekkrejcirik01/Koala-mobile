@@ -7,7 +7,6 @@ import {
 } from '@navigation/RootNavigator/RootStackNavigator.options';
 import { AccountStackNavigatorEnum } from '@navigation/StackNavigators/account/AccountStackNavigator.enum';
 import { HomeScreen } from '@screens/account/HomeScreen/HomeScreen';
-import { ChatsScreen } from '@screens/account/ChatsScreen/ChatsScreen';
 import { ChatScreen } from '@screens/account/ChatScreen/ChatScreen';
 import { ProfileScreen } from '@screens/account/ProfileScreen/ProfileScreen';
 import { AccountScreen } from '@screens/account/AccountScreen/AccountScreen';
@@ -98,11 +97,6 @@ export const AccountStackNavigator = (): React.JSX.Element => (
         ...NoHeader,
         presentation: 'modal'
       }}
-    />
-    <Account.Screen
-      name={AccountStackNavigatorEnum.ChatsScreen}
-      component={ChatsScreen}
-      options={NoHeader}
     />
     <Account.Screen
       name={AccountStackNavigatorEnum.ProfileScreen}

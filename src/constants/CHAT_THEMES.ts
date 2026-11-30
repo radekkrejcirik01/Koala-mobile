@@ -8,7 +8,7 @@ export interface ChatThemeConfig {
   bubble: string;
   // The chat background, the app theme's background when not set
   background?: string;
-  // The same hue for dark mode, deep enough for the dark cocoa background
+  // The same hue for dark mode, deep enough for the dark background
   darkBackground?: string;
 }
 

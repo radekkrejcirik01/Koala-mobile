@@ -6,11 +6,9 @@ import { useNavigation } from '@hooks/useNavigation';
 import { RootStackNavigatorEnum } from '@navigation/RootNavigator/RootStackNavigator.enum';
 import { LoginStackNavigatorEnum } from '@navigation/StackNavigators/login/LoginStackNavigator.enum';
 import { useFirstScreenStyle } from '@screens/login/FirstScreen/FirstScreen.style';
-import { HomeContentStyle } from '@components/home/HomeContent/HomeContent.style';
 import { HomeButton } from '@components/home/HomeButton/HomeButton';
 import { useTheme } from '@hooks/useTheme';
 import { getIllustration } from '@functions/getIllustration';
-import { Images } from '@enums/images';
 
 // Previews the home screen: same layout, with Sign up / Log in as the buttons
 export const FirstScreen = (): JSX.Element => {
@@ -28,15 +26,15 @@ export const FirstScreen = (): JSX.Element => {
         >
           <Text style={FirstScreenStyle.titleText}>Koala</Text>
         </Animated.View>
-        <View style={HomeContentStyle.container}>
+        <View style={FirstScreenStyle.content}>
           <ScrollView
-            style={HomeContentStyle.scrollView}
-            contentContainerStyle={HomeContentStyle.scrollViewContainer}
+            style={FirstScreenStyle.scrollView}
+            contentContainerStyle={FirstScreenStyle.scrollViewContainer}
           >
             <Animated.View entering={FadeIn.duration(700)}>
               <Image
-                source={getIllustration(Images.ROOM, isDark)}
-                style={HomeContentStyle.image}
+                source={getIllustration(isDark)}
+                style={FirstScreenStyle.image}
                 resizeMode="contain"
               />
               <Text style={FirstScreenStyle.subtitleText}>
@@ -46,7 +44,7 @@ export const FirstScreen = (): JSX.Element => {
           </ScrollView>
           <Animated.View
             entering={FadeInDown.duration(500).delay(200)}
-            style={HomeContentStyle.footerContainer}
+            style={FirstScreenStyle.footerContainer}
           >
             <HomeButton
               text="Sign up"

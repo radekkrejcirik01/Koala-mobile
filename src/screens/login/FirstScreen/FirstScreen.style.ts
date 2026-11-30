@@ -9,6 +9,28 @@ export const useFirstScreenStyle = createStyles((colors, isDark) => ({
   container: {
     flex: 1
   },
+  content: {
+    paddingBottom: '10%'
+  },
+  scrollView: {
+    height: '75%',
+    paddingTop: '10%',
+    overflow: 'visible'
+  },
+  scrollViewContainer: {
+    flexGrow: 1
+  },
+  image: {
+    marginTop: 20,
+    width: '95%',
+    height: 300,
+    alignSelf: 'center'
+  },
+  footerContainer: {
+    paddingHorizontal: 30,
+    flexDirection: 'row',
+    justifyContent: 'space-between'
+  },
   // Same height as HomeHeader so the buttons sit where they do on home
   header: {
     height: 55,

@@ -20,7 +20,6 @@ export enum AccountStackNavigatorEnum {
   ChatSearchScreen = 'ChatSearchScreen',
   ChatEmotionsScreen = 'ChatEmotionsScreen',
   ChatMoodScreen = 'ChatMoodScreen',
-  ChatsScreen = 'ChatsScreen',
   ProfileScreen = 'ProfileScreen',
   SupportScreen = 'SupportScreen',
   ThemeScreen = 'ThemeScreen'

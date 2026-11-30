@@ -11,8 +11,7 @@ const initialState: User = {
     username: null,
     profilePhoto: null
   },
-  image: null,
-  appearance: Appearances.SYSTEM
+  appearance: Appearances.LIGHT
 };
 
 export const UserReducer = createSlice({
@@ -37,15 +36,11 @@ export const UserReducer = createSlice({
     setEmailRequiredAction: (state, action) => {
       state.emailRequired = action.payload;
     },
-    setImageAction: (state, action) => {
-      state.image = action.payload;
-    },
     setAppearanceAction: (state, action) => {
       state.appearance = action.payload;
     },
     resetUserState: (state) => ({
       ...initialState,
-      image: state.image,
       appearance: state.appearance
     })
   }
@@ -58,7 +53,6 @@ export const {
   setNameAction,
   setEmailAction,
   setEmailRequiredAction,
-  setImageAction,
   setAppearanceAction,
   resetUserState
 } = UserReducer.actions;

@@ -1,5 +1,5 @@
 import React, { JSX } from 'react';
-import { TouchableOpacity, View } from 'react-native';
+import { Image, TouchableOpacity, View } from 'react-native';
 import { useSelector } from 'react-redux';
 import { HapticFeedbackTypes, trigger } from 'react-native-haptic-feedback';
 import { useNavigation } from '@hooks/useNavigation';
@@ -26,11 +26,6 @@ export const HomeHeader = (): JSX.Element => {
     navigateTo(AccountStackNavigatorEnum.FriendsScreen);
   };
 
-  const onPressSharedEmotions = () => {
-    trigger(HapticFeedbackTypes.impactLight);
-    navigateTo(AccountStackNavigatorEnum.AnalyticsScreen);
-  };
-
   const onPressProfile = () => {
     trigger(HapticFeedbackTypes.impactLight);
     navigateTo(AccountStackNavigatorEnum.ProfileScreen);
@@ -38,7 +33,7 @@ export const HomeHeader = (): JSX.Element => {
 
   return (
     <View style={HomeHeaderStyle.container}>
-      <View style={HomeHeaderStyle.buttonsRow}>
+      <View style={HomeHeaderStyle.side}>
         <View style={HomeHeaderStyle.addFriendsContainer}>
           <TouchableOpacity
             onPress={onPressFriends}
@@ -49,20 +44,20 @@ export const HomeHeader = (): JSX.Element => {
           </TouchableOpacity>
           <InvitesBadge />
         </View>
-        <TouchableOpacity
-          onPress={onPressSharedEmotions}
-          activeOpacity={0.8}
-          style={HomeHeaderStyle.sharedEmotionsView}
-        >
-          <Icon name={IconEnum.STATS} size={18} color={COLORS.BLACK} />
-        </TouchableOpacity>
       </View>
-      <ProfilePhoto
-        name={name}
-        photo={profilePhoto}
-        size={45}
-        onPhotoPress={onPressProfile}
+      <Image
+        source={require('@assets/images/koala.png')}
+        style={HomeHeaderStyle.logo}
+        accessibilityLabel="Koala"
       />
+      <View style={[HomeHeaderStyle.side, HomeHeaderStyle.profileSide]}>
+        <ProfilePhoto
+          name={name}
+          photo={profilePhoto}
+          size={45}
+          onPhotoPress={onPressProfile}
+        />
+      </View>
     </View>
   );
 };

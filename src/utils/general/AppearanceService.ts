@@ -5,14 +5,15 @@ import store from '@store/index/index';
 import { setAppearanceAction } from '@store/UserReducer';
 import { Appearances } from '@enums/appearance';
 
-// Light or dark regardless of the phone's setting. Applied natively, so
-// useColorScheme, alerts, action sheets and the keyboard all follow it
+// Light or dark regardless of the phone's setting, light until chosen.
+// Applied natively, so useColorScheme, alerts, action sheets and the
+// keyboard all follow it
 class AppearanceServiceSingleton {
   load = async () => {
     const value = await PersistStorage.getItem(PersistStorageKeys.APPEARANCE);
     const appearance = Object.values(Appearances).includes(value as Appearances)
       ? (value as Appearances)
-      : Appearances.SYSTEM;
+      : Appearances.LIGHT;
     this.apply(appearance);
   };
 
@@ -23,13 +24,9 @@ class AppearanceServiceSingleton {
 
   private apply = (appearance: Appearances) => {
     store.dispatch(setAppearanceAction(appearance));
-    if (appearance === Appearances.LIGHT) {
-      Appearance.setColorScheme('light');
-    } else if (appearance === Appearances.DARK) {
-      Appearance.setColorScheme('dark');
-    } else {
-      Appearance.setColorScheme(null);
-    }
+    Appearance.setColorScheme(
+      appearance === Appearances.DARK ? 'dark' : 'light'
+    );
   };
 }
 

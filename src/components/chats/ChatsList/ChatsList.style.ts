@@ -1,6 +1,6 @@
 import { createStyles } from '@utils/general/createStyles';
 
-export const useChatsScreenStyle = createStyles((colors) => ({
+export const useChatsListStyle = createStyles((colors) => ({
   container: {
     flex: 1
   },

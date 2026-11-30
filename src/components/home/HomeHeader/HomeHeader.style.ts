@@ -6,25 +6,27 @@ import COLORS from '@constants/COLORS';
 export const useHomeHeaderStyle = createStyles(() => ({
   container: {
     paddingTop: 10,
+    // Room above the list's pull to refresh spinner
+    paddingBottom: 20,
     paddingHorizontal: 30,
-    flexDirection: 'row',
-    justifyContent: 'space-between'
-  },
-  buttonsRow: {
     flexDirection: 'row',
     alignItems: 'center'
   },
+  // Equal sides keep the title centered
+  side: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center'
+  },
+  profileSide: {
+    justifyContent: 'flex-end'
+  },
+  logo: {
+    width: 50,
+    height: 50
+  },
   addFriendsContainer: {},
   addFriendsView: {
-    height: 45,
-    width: 45,
-    borderRadius: 20,
-    backgroundColor: COLORS.WHITE,
-    alignItems: 'center',
-    justifyContent: 'center'
-  },
-  sharedEmotionsView: {
-    marginLeft: 10,
     height: 45,
     width: 45,
     borderRadius: 20,

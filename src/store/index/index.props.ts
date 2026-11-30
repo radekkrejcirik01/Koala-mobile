@@ -1,4 +1,3 @@
-import { Images } from '@enums/images';
 import { Appearances } from '@enums/appearance';
 
 export interface ReducerProps {
@@ -22,8 +21,7 @@ export interface User {
     // Left out until an email is confirmed
     email?: string;
   };
-  image: Images;
-  // Device setting, kept on logout like the image
+  // Device setting, kept on logout
   appearance: Appearances;
 }
 
