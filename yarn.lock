@@ -1827,6 +1827,11 @@
   resolved "https://registry.yarnpkg.com/@rtsao/scc/-/scc-1.1.0.tgz#927dd2fae9bc3361403ac2c7a00c32ddce9ad7e8"
   integrity sha512-zt6OdqaDoOnJ1ZYsCYGt9YmWzDXl4vQdKTyJev62gFhRGKdx7mcT54V9KIjg+d2wi9EXsPvAPKe7i7WjfVWB8g==
 
+"@sbaiahmed1/react-native-blur@6.0.3":
+  version "6.0.3"
+  resolved "https://registry.yarnpkg.com/@sbaiahmed1/react-native-blur/-/react-native-blur-6.0.3.tgz#2656ebf89a595b1f535f7ef77e966b079fbd5d51"
+  integrity sha512-g+Zn7oP/rCU8gsJe4tCIgOAVEBIEgT2SN0haeYH9JG+E8wjIEqHY0XxkhQYCggkgMZIl730LeI3guiWDCLyHTA==
+
 "@shopify/flash-list@^2.3.3":
   version "2.3.3"
   resolved "https://registry.yarnpkg.com/@shopify/flash-list/-/flash-list-2.3.3.tgz#84592b01debb70bce9cbb48f6306ddd0e75ede6f"

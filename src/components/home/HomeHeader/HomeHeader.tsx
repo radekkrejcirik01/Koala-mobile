@@ -1,5 +1,5 @@
 import React, { JSX } from 'react';
-import { Image, TouchableOpacity, View } from 'react-native';
+import { Text, TouchableOpacity, View } from 'react-native';
 import { useSelector } from 'react-redux';
 import { HapticFeedbackTypes, trigger } from 'react-native-haptic-feedback';
 import { useNavigation } from '@hooks/useNavigation';
@@ -45,11 +45,7 @@ export const HomeHeader = (): JSX.Element => {
           <InvitesBadge />
         </View>
       </View>
-      <Image
-        source={require('@assets/images/koala.png')}
-        style={HomeHeaderStyle.logo}
-        accessibilityLabel="Koala"
-      />
+      <Text style={HomeHeaderStyle.titleText}>Home</Text>
       <View style={[HomeHeaderStyle.side, HomeHeaderStyle.profileSide]}>
         <ProfilePhoto
           name={name}

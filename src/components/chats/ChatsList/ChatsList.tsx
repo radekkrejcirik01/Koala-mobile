@@ -23,7 +23,8 @@ import { ChatActivityType } from '@enums/ChatActivityType';
 
 export const ChatsList = ({
   onRefresh,
-  contentContainerStyle
+  contentContainerStyle,
+  header
 }: ChatsListProps): React.JSX.Element => {
   const ChatsListStyle = useChatsListStyle();
   const { navigateTo } = useNavigation(RootStackNavigatorEnum.AccountStack);
@@ -194,6 +195,7 @@ export const ChatsList = ({
             }}
           />
         }
+        ListHeaderComponent={header}
         ListEmptyComponent={
           loaded ? (
             <Text style={ChatsListStyle.listEmptyText}>No messages yet</Text>

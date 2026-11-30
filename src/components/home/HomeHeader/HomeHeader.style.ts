@@ -3,7 +3,7 @@ import COLORS from '@constants/COLORS';
 
 // The round buttons stay white with dark icons in both themes
 
-export const useHomeHeaderStyle = createStyles(() => ({
+export const useHomeHeaderStyle = createStyles((colors) => ({
   container: {
     paddingTop: 10,
     // Room above the list's pull to refresh spinner
@@ -21,9 +21,10 @@ export const useHomeHeaderStyle = createStyles(() => ({
   profileSide: {
     justifyContent: 'flex-end'
   },
-  logo: {
-    width: 50,
-    height: 50
+  titleText: {
+    color: colors.text,
+    fontSize: 18,
+    fontWeight: 'bold'
   },
   addFriendsContainer: {},
   addFriendsView: {

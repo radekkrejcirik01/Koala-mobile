@@ -5,9 +5,9 @@ import COLORS from '@constants/COLORS';
 
 export const ShareButtonStyle = StyleSheet.create({
   container: {
-    width: 70,
-    height: 70,
-    borderRadius: 35,
+    width: 76,
+    height: 76,
+    borderRadius: 38,
     backgroundColor: COLORS.WHITE,
     alignItems: 'center',
     justifyContent: 'center',
