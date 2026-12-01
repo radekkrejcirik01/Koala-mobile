@@ -72,11 +72,10 @@ capture() {
 CLARA='{"id":9,"name":"Clara","username":"clara","profilePhoto":"https://randomuser.me/api/portraits/women/30.jpg","openSupport":true}'
 SOFIA='{"id":3,"name":"Sofia","username":"sofia","profilePhoto":"https://randomuser.me/api/portraits/women/27.jpg"}'
 
-# Home first, opening Chats clears the unread badge
+# Home first, opening a chat clears its unread dot
 capture 1_home HomeScreen
 capture 2_share ShareStack
 # "Last online" only shows for 7 seconds after the chat opens
 capture 3_chat ChatScreen "$SOFIA" 4
 capture 3_support ChatScreen "$CLARA"
 capture 5_stats AnalyticsScreen '{}' 7
-capture 4_chats ChatsScreen

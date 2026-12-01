@@ -1,5 +1,12 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Alert, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import {
+  Alert,
+  Platform,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View
+} from 'react-native';
 import { useSelector } from 'react-redux';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ProgressiveBlurView } from '@sbaiahmed1/react-native-blur';
@@ -722,17 +729,31 @@ export const ChatScreen = ({ route }: ChatScreenProps): React.JSX.Element => {
       </Animated.View>
       {/* A frosted bar the messages slide under, tinted with the background.
           The progressive view fully blurred with no fade, the regular one
-          tints the background a different shade */}
-      <ProgressiveBlurView
-        blurAmount={20}
-        startOffset={1}
-        overlayColor={`${chatBackground ?? theme.colors.background}b3`}
-        reducedTransparencyFallbackColor={
-          chatBackground ?? theme.colors.background
-        }
-        pointerEvents="none"
-        style={[ChatScreenStyle.topBlur, { height: headerHeight }]}
-      />
+          tints the background a different shade. Android's blur always adds
+          a grey tint, so it gets a see-through bar instead */}
+      {Platform.OS === 'ios' ? (
+        <ProgressiveBlurView
+          blurAmount={20}
+          startOffset={1}
+          overlayColor={`${chatBackground ?? theme.colors.background}b3`}
+          reducedTransparencyFallbackColor={
+            chatBackground ?? theme.colors.background
+          }
+          pointerEvents="none"
+          style={[ChatScreenStyle.topBlur, { height: headerHeight }]}
+        />
+      ) : (
+        <View
+          pointerEvents="none"
+          style={[
+            ChatScreenStyle.topBlur,
+            {
+              height: headerHeight,
+              backgroundColor: `${chatBackground ?? theme.colors.background}d9`
+            }
+          ]}
+        />
+      )}
       <View
         onLayout={(event) => setHeaderHeight(event.nativeEvent.layout.height)}
         style={[ChatScreenStyle.header, { paddingTop: top }]}

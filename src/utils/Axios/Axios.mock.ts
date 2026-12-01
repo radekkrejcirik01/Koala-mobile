@@ -35,7 +35,11 @@ const FRIENDS = [
     profilePhoto: avatar('women/2')
   },
   { id: 8, name: 'Leo', username: 'leo', profilePhoto: avatar('men/18') },
-  { id: 9, name: 'Clara', username: 'clara', profilePhoto: avatar('women/30') }
+  { id: 9, name: 'Clara', username: 'clara', profilePhoto: avatar('women/30') },
+  { id: 11, name: 'Ethan', username: 'ethan', profilePhoto: avatar('men/45') },
+  { id: 12, name: 'Zoe', username: 'zoe', profilePhoto: avatar('women/44') },
+  { id: 13, name: 'Adam', username: 'adam', profilePhoto: avatar('men/61') },
+  { id: 14, name: 'Lily', username: 'lily', profilePhoto: avatar('women/65') }
 ];
 
 const friend = (id: number) => FRIENDS.find((item) => item.id === id);
@@ -301,6 +305,77 @@ const CHATS: Chat[] = [
         messages: [
           [8, 'Glad the week ended better than it started'],
           [1, 'Me too. See you on Saturday!']
+        ]
+      }
+    ]
+  },
+  {
+    id: 9,
+    friendId: 11,
+    seen: 1,
+    episodes: [
+      {
+        sharedBy: 11,
+        emotion: EmotionType.Meh,
+        feeling: 'Meh',
+        minutesAgo: DAY * 7,
+        messages: [
+          [11, 'Rent went up again'],
+          [1, 'No way, how much?'],
+          [11, 'Enough to start looking for a new place']
+        ]
+      }
+    ]
+  },
+  {
+    id: 10,
+    friendId: 12,
+    seen: 1,
+    episodes: [
+      {
+        sharedBy: 1,
+        emotion: EmotionType.SuperGood,
+        feeling: 'Super good',
+        minutesAgo: DAY * 8,
+        messages: [
+          [12, 'Look at you! What is the occasion?'],
+          [1, 'Passed my driving test 🚗'],
+          [12, 'Finally!! Road trip this summer']
+        ]
+      }
+    ]
+  },
+  {
+    id: 11,
+    friendId: 13,
+    seen: 1,
+    episodes: [
+      {
+        sharedBy: 13,
+        emotion: EmotionType.Bad,
+        feeling: 'Bad',
+        minutesAgo: DAY * 9,
+        messages: [
+          [1, 'Is it your dad again?'],
+          [13, 'Yeah, hospital for a few more days'],
+          [1, 'Thinking of you. Here if you need anything']
+        ]
+      }
+    ]
+  },
+  {
+    id: 12,
+    friendId: 14,
+    seen: 1,
+    episodes: [
+      {
+        sharedBy: 14,
+        emotion: EmotionType.Good,
+        feeling: 'Good',
+        minutesAgo: DAY * 10,
+        messages: [
+          [14, 'First run in months, my legs hate me'],
+          [1, 'Still counts! Proud of you']
         ]
       }
     ]

@@ -1,11 +1,12 @@
 import React, { JSX } from 'react';
-import { View } from 'react-native';
+import { Platform, View } from 'react-native';
 import { ProgressiveBlurView } from '@sbaiahmed1/react-native-blur';
 import { useTheme } from '@hooks/useTheme';
 import { ButtonBlurProps } from '@components/home/ButtonBlur/ButtonBlur.props';
 
 // Rings of a light blur, each smaller one on top, so the blur adds up
-// towards the button and fades out at the edges
+// towards the button and fades out at the edges. iOS only, Android's blur
+// adds a grey tint that shows as a ring
 const RINGS = 4;
 
 export const ButtonBlur = ({
@@ -13,9 +14,13 @@ export const ButtonBlur = ({
   radius,
   spread,
   style
-}: ButtonBlurProps): JSX.Element => {
+}: ButtonBlurProps): JSX.Element | null => {
   const { theme } = useTheme();
   const outer = size + spread * 2;
+
+  if (Platform.OS !== 'ios') {
+    return null;
+  }
 
   return (
     <View
