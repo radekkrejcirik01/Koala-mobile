@@ -52,7 +52,7 @@ export const ShareScreen = (): JSX.Element => {
   const { top, bottom } = useSafeAreaInsets();
   const theme = useTheme();
   const { navigateTo, dismiss } = useNavigation();
-  const { sending, sent, setSending, setSent } = useSending();
+  const { sending, setSending } = useSending();
 
   const [position, setPosition] = useState<number>(getStartPosition);
   // Emotion currently highlighted, which changes during a drag before the
@@ -123,7 +123,7 @@ export const ShareScreen = (): JSX.Element => {
 
   // Saves the emotion only to the user's own history, without sharing it
   const onLogOnly = useCallback(() => {
-    if (sending || sent) {
+    if (sending) {
       return;
     }
 
@@ -139,15 +139,13 @@ export const ShareScreen = (): JSX.Element => {
         note: trimmedNote || undefined
       }
     ).subscribe((response: ResponseInterface) => {
-      // Keeps Saving... and then Done! on screen for a moment each, so
-      // the close doesn't feel abrupt when the request is quick
+      // Keeps Saving... on screen for a moment until the close, so it
+      // doesn't feel abrupt when the request is quick
       if (response?.status === 'success') {
         const elapsed = Date.now() - startedAt;
         setTimeout(() => {
-          setSending(false);
-          setSent(true);
           clearShareDrafts();
-          setTimeout(dismiss, 600);
+          dismiss();
         }, Math.max(LOGGING_MIN_DURATION - elapsed, 0));
         return;
       }
@@ -155,15 +153,7 @@ export const ShareScreen = (): JSX.Element => {
       setSending(false);
       Alert.alert('Failed to save. Please try again.');
     });
-  }, [
-    dismiss,
-    selectedConfig,
-    sending,
-    sent,
-    setSending,
-    setSent,
-    trimmedNote
-  ]);
+  }, [dismiss, selectedConfig, sending, setSending, trimmedNote]);
 
   return (
     <View
@@ -224,7 +214,7 @@ export const ShareScreen = (): JSX.Element => {
       </Pressable>
       <View style={ShareScreenStyle.nextButtonView}>
         <HomeButton
-          text={sent ? 'Done!' : sending ? 'Saving...' : 'Save'}
+          text={sending ? 'Saving...' : 'Log only'}
           onPress={onLogOnly}
         />
         <HomeButton

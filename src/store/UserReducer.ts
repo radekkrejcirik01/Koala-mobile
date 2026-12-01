@@ -11,7 +11,7 @@ const initialState: User = {
     username: null,
     profilePhoto: null
   },
-  appearance: Appearances.LIGHT
+  appearance: Appearances.SYSTEM
 };
 
 export const UserReducer = createSlice({

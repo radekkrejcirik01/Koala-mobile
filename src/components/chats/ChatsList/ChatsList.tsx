@@ -1,5 +1,5 @@
 import React, { useCallback, useRef, useState } from 'react';
-import { RefreshControl, Text, View } from 'react-native';
+import { Image, Platform, RefreshControl, Text, View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { useSelector } from 'react-redux';
 import { HapticFeedbackTypes, trigger } from 'react-native-haptic-feedback';
@@ -20,13 +20,17 @@ import { PAGE_SIZE } from '@constants/PAGE_SIZE';
 import { ReducerProps } from '@store/index/index.props';
 import { LiveEventType } from '@enums/LiveEventType';
 import { ChatActivityType } from '@enums/ChatActivityType';
+import { useTheme } from '@hooks/useTheme';
+import { getIllustration } from '@functions/getIllustration';
 
 export const ChatsList = ({
   onRefresh,
   contentContainerStyle,
-  header
+  header,
+  topInset = 0
 }: ChatsListProps): React.JSX.Element => {
   const ChatsListStyle = useChatsListStyle();
+  const { isDark } = useTheme();
   const { navigateTo } = useNavigation(RootStackNavigatorEnum.AccountStack);
 
   const { id: userId } = useSelector((state: ReducerProps) => state.user.user);
@@ -35,6 +39,7 @@ export const ChatsList = ({
   const [chats, setChats] = useState<ChatInterface[]>([]);
   const [loaded, setLoaded] = useState<boolean>(false);
   const [refreshing, setRefreshing] = useState<boolean>(false);
+  const [height, setHeight] = useState<number>(0);
 
   const hasMore = useRef<boolean>(false);
 
@@ -168,7 +173,10 @@ export const ChatsList = ({
   }, [chats, loadChats]);
 
   return (
-    <View style={ChatsListStyle.container}>
+    <View
+      onLayout={(event) => setHeight(event.nativeEvent.layout.height)}
+      style={ChatsListStyle.container}
+    >
       <FlashList
         data={chats}
         renderItem={renderItem}
@@ -178,11 +186,28 @@ export const ChatsList = ({
         maintainVisibleContentPosition={{ disabled: true }}
         contentContainerStyle={[
           ChatsListStyle.listContainer,
-          contentContainerStyle
+          contentContainerStyle,
+          // iOS gets an inset instead, see below
+          Platform.OS === 'android' && !!topInset && { paddingTop: topInset },
+          // Fills the list below the inset only, growing to the full height
+          // would scroll by the inset even with a few chats
+          Platform.OS === 'ios' &&
+            !!topInset && {
+              flexGrow: 0,
+              minHeight: Math.max(height - topInset, 0)
+            }
         ]}
+        // An inset on iOS, so the refresh spinner shows below the header
+        contentInset={{ top: topInset }}
+        contentOffset={
+          Platform.OS === 'ios' ? { x: 0, y: -topInset } : undefined
+        }
+        scrollIndicatorInsets={{ top: topInset }}
         showsVerticalScrollIndicator={false}
         refreshControl={
           <RefreshControl
+            // Below the floating header, Android only
+            progressViewOffset={topInset}
             refreshing={refreshing}
             onRefresh={() => {
               setRefreshing(true);
@@ -198,7 +223,16 @@ export const ChatsList = ({
         ListHeaderComponent={header}
         ListEmptyComponent={
           loaded ? (
-            <Text style={ChatsListStyle.listEmptyText}>No messages yet</Text>
+            <View>
+              <Text style={ChatsListStyle.listEmptyText}>
+                Add friends to start sharing emotions
+              </Text>
+              <Image
+                source={getIllustration(isDark)}
+                style={ChatsListStyle.listEmptyImage}
+                resizeMode="contain"
+              />
+            </View>
           ) : null
         }
       />

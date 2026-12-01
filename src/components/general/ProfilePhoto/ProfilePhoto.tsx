@@ -45,7 +45,7 @@ export const ProfilePhoto = ({
           {
             height: size,
             width: size,
-            backgroundColor: textBackgroundColor || COLORS.LIGHTGRAY
+            backgroundColor: textBackgroundColor || COLORS.PASTEL_PURPLE
           },
           acronymStyle
         ]}

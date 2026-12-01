@@ -9,8 +9,8 @@ import { useTheme } from '@hooks/useTheme';
 import { HomeHeader } from '@components/home/HomeHeader/HomeHeader';
 import { ShareButton } from '@components/home/ShareButton/ShareButton';
 import { AnalyticsButton } from '@components/home/AnalyticsButton/AnalyticsButton';
+import { ButtonBlur } from '@components/home/ButtonBlur/ButtonBlur';
 import { ANALYTICS_BUTTON_SIZE } from '@components/home/AnalyticsButton/AnalyticsButton.style';
-import { TodayDate } from '@components/home/TodayDate/TodayDate';
 import { ChatsList } from '@components/chats/ChatsList/ChatsList';
 import { NotificationsService } from '@utils/general/NotificationsService';
 import { MessagingService } from '@utils/general/MessagingService';
@@ -20,6 +20,11 @@ import { useHomeScreenStyle } from '@screens/account/HomeScreen/HomeScreen.style
 
 // The share button, keep in sync with its style
 const BUTTON_SIZE = 68;
+// How far the blur reaches around the bottom buttons
+const BUTTON_BLUR = 16;
+// HomeHeader's height without the safe area, keep in sync with its style.
+// Known up front, so the list starts below the header on the first frame
+const HEADER_HEIGHT = 75;
 
 export const HomeScreen = (): React.JSX.Element => {
   useNotifications();
@@ -27,6 +32,7 @@ export const HomeScreen = (): React.JSX.Element => {
   const { top, bottom } = useSafeAreaInsets();
   const { navigateTo } = useNavigation(RootStackNavigatorEnum.AccountStack);
   const { theme } = useTheme();
+  const headerHeight = (top || 10) + HEADER_HEIGHT;
 
   // The unread chats badge refreshes as the socket reconnects, invites have
   // no live event
@@ -46,29 +52,47 @@ export const HomeScreen = (): React.JSX.Element => {
   const buttonsBottom = (bottom || 20) + 60;
 
   return (
-    <View style={[HomeScreenStyle.container, { marginTop: top || 10 }]}>
-      <HomeHeader />
+    <View style={HomeScreenStyle.container}>
       <ChatsList
         onRefresh={NotificationsService.getUnseenInvites}
         header={<Text style={HomeScreenStyle.sectionTitle}>Chats</Text>}
         // The last chat scrolls clear of the share button
         contentContainerStyle={HomeScreenStyle.listContainer}
+        topInset={headerHeight}
       />
-      {/* Plain blur without a tint, so the chats stay visible under the
-          buttons. The progressive view is used for that, the regular one
-          tints on iOS. Taps go through */}
+      {/* A frosted bar the chats slide under, tinted with the background.
+          The progressive view fully blurred with no fade, the regular one
+          tints the background a different shade */}
       <ProgressiveBlurView
-        direction="blurredBottomClearTop"
-        blurAmount={1}
-        // Full strength behind the buttons, the part above them fades in so
-        // there's no visible edge
-        startOffset={0.7}
+        blurAmount={5}
+        startOffset={1}
+        overlayColor={`${theme.colors.background}80`}
         reducedTransparencyFallbackColor={theme.colors.background}
         pointerEvents="none"
-        style={[
-          HomeScreenStyle.blur,
-          { height: buttonsBottom + BUTTON_SIZE + 67 }
-        ]}
+        style={[HomeScreenStyle.topBlur, { height: headerHeight }]}
+      />
+      <View style={[HomeScreenStyle.header, { paddingTop: top || 10 }]}>
+        <HomeHeader />
+      </View>
+      {/* Rounded blurs around the bottom buttons, so they stay visible over
+          the chats */}
+      <ButtonBlur
+        size={ANALYTICS_BUTTON_SIZE}
+        radius={24}
+        spread={BUTTON_BLUR}
+        style={{
+          left: 30 - BUTTON_BLUR,
+          bottom:
+            buttonsBottom +
+            (BUTTON_SIZE - ANALYTICS_BUTTON_SIZE) / 2 -
+            BUTTON_BLUR
+        }}
+      />
+      <ButtonBlur
+        size={BUTTON_SIZE}
+        radius={BUTTON_SIZE / 2}
+        spread={BUTTON_BLUR}
+        style={{ right: 30 - BUTTON_BLUR, bottom: buttonsBottom - BUTTON_BLUR }}
       />
       {/* Bottom left, centered on the bigger share button */}
       <AnalyticsButton
@@ -81,8 +105,6 @@ export const HomeScreen = (): React.JSX.Element => {
       <View style={[HomeScreenStyle.buttonsRow, { bottom: buttonsBottom }]}>
         <ShareButton onPress={onPressShare} />
       </View>
-      {/* Under the share button */}
-      <TodayDate style={{ bottom: (bottom || 20) + 10 }} />
     </View>
   );
 };

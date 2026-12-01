@@ -12,6 +12,12 @@ export const AnalyticsButtonStyle = StyleSheet.create({
     borderRadius: 24,
     backgroundColor: COLORS.WHITE,
     alignItems: 'center',
-    justifyContent: 'center'
+    justifyContent: 'center',
+    // Like the share button's, stands out over the chats
+    elevation: 5,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84
   }
 });

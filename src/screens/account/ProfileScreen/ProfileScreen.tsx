@@ -86,7 +86,6 @@ export const ProfileScreen = (): React.JSX.Element => {
                 name={name}
                 photo={profilePhoto}
                 size={PHOTO_SIZE}
-                textBackgroundColor={COLORS.PASTEL_PURPLE}
                 style={ProfileScreenStyle.photo}
                 imageStyle={ProfileScreenStyle.photo}
                 acronymStyle={ProfileScreenStyle.photo}

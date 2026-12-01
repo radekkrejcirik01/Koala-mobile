@@ -1,3 +1,4 @@
+import { StyleSheet } from 'react-native';
 import { createStyles } from '@utils/general/createStyles';
 
 export const useChatScreenStyle = createStyles((colors) => ({
@@ -7,6 +8,20 @@ export const useChatScreenStyle = createStyles((colors) => ({
   },
   chatView: {
     flex: 1
+  },
+  header: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0
+  },
+  topBlur: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: colors.border
   },
   // Opened at an older message, goes back to the newest ones
   latestButton: {

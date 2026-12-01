@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Alert, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { useSelector } from 'react-redux';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { ProgressiveBlurView } from '@sbaiahmed1/react-native-blur';
 import moment from 'moment';
 import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 import { useReanimatedKeyboardAnimation } from 'react-native-keyboard-controller';
@@ -74,8 +75,9 @@ const toReply = ({
 
 export const ChatScreen = ({ route }: ChatScreenProps): React.JSX.Element => {
   const ChatScreenStyle = useChatScreenStyle();
-  const { isDark } = useTheme();
+  const { theme, isDark } = useTheme();
   const { id: friendId, jump } = route.params;
+  const [headerHeight, setHeaderHeight] = useState<number>(0);
 
   const { id: userId } = useSelector((state: ReducerProps) => state.user.user);
   const typing = useSelector((state: ReducerProps) =>
@@ -665,29 +667,9 @@ export const ChatScreen = ({ route }: ChatScreenProps): React.JSX.Element => {
     <View
       style={[
         ChatScreenStyle.container,
-        { paddingTop: top },
         !!chatBackground && { backgroundColor: chatBackground }
       ]}
     >
-      <ChatHeader
-        chatUserId={friendId}
-        username={friend.username ?? ''}
-        name={name}
-        profilePhoto={friend.profilePhoto}
-        onPress={
-          friend.name
-            ? () =>
-                navigateTo(AccountStackNavigatorEnum.ChatSettingsScreen, {
-                  friend: {
-                    id: friendId,
-                    name: friend.name,
-                    username: friend.username,
-                    profilePhoto: friend.profilePhoto
-                  }
-                })
-            : undefined
-        }
-      />
       <Animated.View style={[ChatScreenStyle.chatView, chatViewStyle]}>
         <View style={ChatScreenStyle.chatView}>
           <ChatList
@@ -708,6 +690,7 @@ export const ChatScreen = ({ route }: ChatScreenProps): React.JSX.Element => {
             onLoadNewer={loadNewer}
             name={name}
             profilePhoto={friend.profilePhoto}
+            topInset={headerHeight}
           />
           {!atLatest && (
             <TouchableOpacity
@@ -737,6 +720,43 @@ export const ChatScreen = ({ route }: ChatScreenProps): React.JSX.Element => {
           onCancelReply={() => setReplyTo(undefined)}
         />
       </Animated.View>
+      {/* A frosted bar the messages slide under, tinted with the background.
+          The progressive view fully blurred with no fade, the regular one
+          tints the background a different shade */}
+      <ProgressiveBlurView
+        blurAmount={20}
+        startOffset={1}
+        overlayColor={`${chatBackground ?? theme.colors.background}b3`}
+        reducedTransparencyFallbackColor={
+          chatBackground ?? theme.colors.background
+        }
+        pointerEvents="none"
+        style={[ChatScreenStyle.topBlur, { height: headerHeight }]}
+      />
+      <View
+        onLayout={(event) => setHeaderHeight(event.nativeEvent.layout.height)}
+        style={[ChatScreenStyle.header, { paddingTop: top }]}
+      >
+        <ChatHeader
+          chatUserId={friendId}
+          username={friend.username ?? ''}
+          name={name}
+          profilePhoto={friend.profilePhoto}
+          onPress={
+            friend.name
+              ? () =>
+                  navigateTo(AccountStackNavigatorEnum.ChatSettingsScreen, {
+                    friend: {
+                      id: friendId,
+                      name: friend.name,
+                      username: friend.username,
+                      profilePhoto: friend.profilePhoto
+                    }
+                  })
+              : undefined
+          }
+        />
+      </View>
     </View>
   );
 };

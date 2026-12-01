@@ -94,7 +94,7 @@ export const ShareSendScreen = ({
         }
       ]}
     >
-      <ScreenHeader title="Friends" />
+      <ScreenHeader title="Send to" />
       <View style={ShareSendScreenStyle.listView}>
         {loaded ? (
           friends?.length ? (

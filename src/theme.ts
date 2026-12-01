@@ -31,7 +31,7 @@ export interface Theme {
 
 const LIGHT_COLORS: ThemeColors = {
   accent: COLORS.BUTTON_BLUE,
-  background: COLORS.WHITE,
+  background: COLORS.BEIGE,
   surface: '#f5f5f5',
   surface_200: COLORS.WHITE_200,
   surface_300: COLORS.WHITE_300,
@@ -46,8 +46,8 @@ const LIGHT_COLORS: ThemeColors = {
   error: '#B00020'
 };
 
-// One blue violet grey background for every background choice, like the
-// splash screen, with lighter blue violet greys for cards and text
+// A blue violet grey background like the splash screen, with lighter blue
+// violet greys for cards and text
 const DARK_COLORS: ThemeColors = {
   // White links, checkmarks and outlines on dark
   accent: COLORS.WHITE,
@@ -66,12 +66,6 @@ const DARK_COLORS: ThemeColors = {
   error: '#cf6679'
 };
 
-const light = (background: string): Theme => ({
-  dark: false,
-  colors: { ...LIGHT_COLORS, background }
-});
-
-export const lightTheme = light(COLORS.WHITE);
-export const beigeTheme = light(COLORS.BEIGE);
+export const lightTheme: Theme = { dark: false, colors: LIGHT_COLORS };
 
 export const darkTheme: Theme = { dark: true, colors: DARK_COLORS };

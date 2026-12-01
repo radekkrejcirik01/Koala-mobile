@@ -7,4 +7,6 @@ export interface ChatsListProps {
   contentContainerStyle?: StyleProp<ViewStyle>;
   // Above the first chat, scrolls with the list
   header?: JSX.Element;
+  // Height of a header floating over the top of the list
+  topInset?: number;
 }

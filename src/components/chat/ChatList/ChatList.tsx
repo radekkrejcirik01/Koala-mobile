@@ -59,7 +59,8 @@ export const ChatList = ({
   onLoadOlder,
   onLoadNewer,
   name,
-  profilePhoto
+  profilePhoto,
+  topInset = 0
 }: ChatListProps): React.JSX.Element => {
   const ChatListStyle = useChatListStyle();
   const { id } = useSelector((state: ReducerProps) => state.user.user);
@@ -490,6 +491,9 @@ export const ChatList = ({
                 <TypingIndicator name={name} profilePhoto={profilePhoto} />
               ) : null
             }
+            // And its footer above the oldest one, so it scrolls clear of
+            // the floating header
+            ListFooterComponent={<View style={{ height: topInset }} />}
           />
         </View>
       </GestureDetector>

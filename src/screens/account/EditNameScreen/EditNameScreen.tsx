@@ -14,7 +14,6 @@ import { setNameAction } from '@store/UserReducer';
 import { Button } from '@components/general/Button/Button';
 import { ProfilePhoto } from '@components/general/ProfilePhoto/ProfilePhoto';
 import { ProfileSection } from '@components/profile/ProfileSection/ProfileSection';
-import COLORS from '@constants/COLORS';
 import { removeSpaces } from '@functions/removeSpaces';
 
 export const EditNameScreen = (): JSX.Element => {
@@ -68,7 +67,6 @@ export const EditNameScreen = (): JSX.Element => {
             name={name}
             photo={profilePhoto}
             size={80}
-            textBackgroundColor={COLORS.PASTEL_PURPLE}
           />
         </View>
         <ProfileSection
