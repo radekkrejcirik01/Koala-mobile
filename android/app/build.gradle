@@ -128,3 +128,17 @@ dependencies {
         }
     }
 }
+
+// Clean deletes the libraries' generated codegen before the app's native
+// clean re-runs CMake, which needs it, failing with "rebuilding
+// 'build.ninja': subcommand failed". Skip that step and delete the CMake
+// cache instead
+tasks.configureEach { task ->
+    if (task.name.startsWith("externalNativeBuildClean")) {
+        task.enabled = false
+    }
+}
+
+tasks.named("clean") {
+    delete file(".cxx")
+}
