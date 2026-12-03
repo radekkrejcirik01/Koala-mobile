@@ -16,4 +16,6 @@ export interface OnboardingLayoutProps {
   onPressButton: () => void;
   // Goes straight to sign up, hidden on the last page
   onPressSkip?: () => void;
+  // A link under the button to log in instead
+  onPressLogin?: () => void;
 }

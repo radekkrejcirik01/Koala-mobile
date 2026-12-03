@@ -27,7 +27,7 @@ const ITEMS: OnboardingItem[] = [
   }
 ];
 
-// First onboarding page after Sign up, what the app does
+// First onboarding page, the app opens on it when logged out, what the app does
 export const OnboardingShareScreen = (): JSX.Element => {
   const { navigateTo } = useNavigation(RootStackNavigatorEnum.LoginStack);
 

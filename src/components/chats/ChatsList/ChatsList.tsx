@@ -1,5 +1,5 @@
 import React, { useCallback, useRef, useState } from 'react';
-import { Image, Platform, RefreshControl, Text, View } from 'react-native';
+import { Platform, RefreshControl, Text, View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { useSelector } from 'react-redux';
 import { HapticFeedbackTypes, trigger } from 'react-native-haptic-feedback';
@@ -20,8 +20,6 @@ import { PAGE_SIZE } from '@constants/PAGE_SIZE';
 import { ReducerProps } from '@store/index/index.props';
 import { LiveEventType } from '@enums/LiveEventType';
 import { ChatActivityType } from '@enums/ChatActivityType';
-import { useTheme } from '@hooks/useTheme';
-import { getIllustration } from '@functions/getIllustration';
 
 export const ChatsList = ({
   onRefresh,
@@ -30,7 +28,6 @@ export const ChatsList = ({
   topInset = 0
 }: ChatsListProps): React.JSX.Element => {
   const ChatsListStyle = useChatsListStyle();
-  const { isDark } = useTheme();
   const { navigateTo } = useNavigation(RootStackNavigatorEnum.AccountStack);
 
   const { id: userId } = useSelector((state: ReducerProps) => state.user.user);
@@ -223,16 +220,7 @@ export const ChatsList = ({
         ListHeaderComponent={header}
         ListEmptyComponent={
           loaded ? (
-            <View>
-              <Text style={ChatsListStyle.listEmptyText}>
-                Add friends to start sharing emotions
-              </Text>
-              <Image
-                source={getIllustration(isDark)}
-                style={ChatsListStyle.listEmptyImage}
-                resizeMode="contain"
-              />
-            </View>
+            <Text style={ChatsListStyle.listEmptyText}>No message yet..</Text>
           ) : null
         }
       />

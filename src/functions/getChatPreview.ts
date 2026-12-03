@@ -6,6 +6,13 @@ import { getFriendName } from '@functions/getFriendName';
 
 export function getChatPreview(chat: ChatInterface, userId: number): string {
   const { type, userId: activityUserId, message } = chat.lastActivity;
+
+  // A chat without messages, made by accepting an invite or after its only
+  // message was deleted
+  if (message.id === 0) {
+    return "You're now friends. Say hi 👋";
+  }
+
   const outbound = activityUserId === userId;
   const text =
     message.type === MessageType.Emotion

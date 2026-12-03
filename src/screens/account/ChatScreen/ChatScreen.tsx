@@ -112,6 +112,8 @@ export const ChatScreen = ({ route }: ChatScreenProps): React.JSX.Element => {
   );
   // Newest first, the list is inverted
   const [messages, setMessages] = useState<MessageInterface[]>([]);
+  // The newest page came back, an empty chat shows its prompt only then
+  const [loaded, setLoaded] = useState<boolean>(false);
   // Read position from before the chat was opened, kept while it stays open
   // as later loads already return the position moved by markAsRead
   const [lastReadId, setLastReadId] = useState<number>();
@@ -241,6 +243,7 @@ export const ChatScreen = ({ route }: ChatScreenProps): React.JSX.Element => {
               : item
           );
         });
+        setLoaded(true);
 
         markAsRead();
       }
@@ -698,6 +701,8 @@ export const ChatScreen = ({ route }: ChatScreenProps): React.JSX.Element => {
           <ChatList
             listRef={listRef}
             messages={messages}
+            empty={loaded && !messages.length}
+            onPressShare={shareEmotion}
             lastReadId={lastReadId}
             highlightId={highlightId}
             bubbleColor={chatTheme.bubble}

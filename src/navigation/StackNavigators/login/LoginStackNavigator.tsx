@@ -5,7 +5,6 @@ import {
   NavigatorScreenOptions,
   NoHeader
 } from '@navigation/RootNavigator/RootStackNavigator.options';
-import { WelcomeScreen } from '@screens/login/WelcomeScreen/WelcomeScreen';
 import { LoginStackNavigatorEnum } from '@navigation/StackNavigators/login/LoginStackNavigator.enum';
 import { OnboardingShareScreen } from '@screens/login/OnboardingShareScreen/OnboardingShareScreen';
 import { OnboardingSupportScreen } from '@screens/login/OnboardingSupportScreen/OnboardingSupportScreen';
@@ -21,11 +20,6 @@ const Login = createNativeStackNavigator<ParamListBase>();
 
 export const LoginStackNavigator = (): JSX.Element => (
   <Login.Navigator id="loginStack" screenOptions={NavigatorScreenOptions}>
-    <Login.Screen
-      name={LoginStackNavigatorEnum.WelcomeScreen}
-      component={WelcomeScreen}
-      options={NoHeader}
-    />
     <Login.Screen
       name={LoginStackNavigatorEnum.OnboardingShareScreen}
       component={OnboardingShareScreen}

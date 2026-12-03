@@ -38,13 +38,5 @@ export const useAnalyticsScreenStyle = createStyles((colors) => ({
   },
   stale: {
     opacity: 0.5
-  },
-  listEmptyText: {
-    marginTop: 30,
-    marginHorizontal: 40,
-    textAlign: 'center',
-    fontSize: 14,
-    fontWeight: '500',
-    color: colors.textSecondary
   }
 }));

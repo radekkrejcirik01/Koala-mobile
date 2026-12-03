@@ -183,13 +183,6 @@ export const AnalyticsScreen = (): JSX.Element => {
           </View>
         )}
         ListHeaderComponent={header}
-        ListEmptyComponent={
-          data && !loading ? (
-            <Text style={AnalyticsScreenStyle.listEmptyText}>
-              You haven&apos;t shared any emotions in this period
-            </Text>
-          ) : null
-        }
         refreshControl={
           <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
         }

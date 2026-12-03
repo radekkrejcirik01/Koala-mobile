@@ -5,6 +5,10 @@ import { FlashListRef } from '@shopify/flash-list';
 export interface ChatListProps {
   listRef: RefObject<FlashListRef<MessageInterface> | null>;
   messages: MessageInterface[];
+  // A chat without messages yet, e.g. made by accepting an invite
+  empty?: boolean;
+  // Shares an emotion from the empty chat's prompt
+  onPressShare?: () => void;
   // Shows the Last read marker under this message when the friend wrote after it
   lastReadId?: number;
   // Briefly marks the message opened from search or shared emotions

@@ -1,5 +1,4 @@
 export enum LoginStackNavigatorEnum {
-  WelcomeScreen = 'WelcomeScreen',
   OnboardingShareScreen = 'OnboardingShareScreen',
   OnboardingSupportScreen = 'OnboardingSupportScreen',
   SignUpNameScreen = 'SignUpNameScreen',

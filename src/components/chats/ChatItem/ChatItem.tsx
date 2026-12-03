@@ -64,7 +64,8 @@ export const ChatItem = ({
               >
                 {typing ? 'typing…' : getChatPreview(item, userId)}
               </Text>
-              {!typing && (
+              {/* A chat whose only message was deleted has no time */}
+              {!typing && !!lastActivity.timeMs && (
                 <Text
                   style={[
                     ChatItemStyle.messageText,

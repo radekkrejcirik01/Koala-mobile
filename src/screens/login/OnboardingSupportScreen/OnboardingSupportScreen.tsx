@@ -27,7 +27,7 @@ const ITEMS: OnboardingItem[] = [
   }
 ];
 
-// Second onboarding page, why the app is good, then on to sign up
+// Second onboarding page, why the app is good, then on to sign up or log in
 export const OnboardingSupportScreen = (): JSX.Element => {
   const { navigateTo } = useNavigation(RootStackNavigatorEnum.LoginStack);
 
@@ -39,6 +39,7 @@ export const OnboardingSupportScreen = (): JSX.Element => {
       items={ITEMS}
       buttonTitle="Create account"
       onPressButton={() => navigateTo(LoginStackNavigatorEnum.SignUpNameScreen)}
+      onPressLogin={() => navigateTo(LoginStackNavigatorEnum.LoginScreen)}
     />
   );
 };

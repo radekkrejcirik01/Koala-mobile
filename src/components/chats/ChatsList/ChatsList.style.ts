@@ -17,13 +17,5 @@ export const useChatsListStyle = createStyles((colors) => ({
     alignSelf: 'center',
     textAlign: 'center',
     fontWeight: '500'
-  },
-  // A small room, in points since a percentage of the list's empty view
-  // can fall back to the image's own size
-  listEmptyImage: {
-    marginTop: 24,
-    width: 300,
-    height: 200,
-    alignSelf: 'center'
   }
 }));

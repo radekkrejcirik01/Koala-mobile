@@ -16,7 +16,8 @@ export const OnboardingLayout = ({
   items,
   buttonTitle,
   onPressButton,
-  onPressSkip
+  onPressSkip,
+  onPressLogin
 }: OnboardingLayoutProps): JSX.Element => {
   const OnboardingLayoutStyle = useOnboardingLayoutStyle();
   const { top, bottom } = useSafeAreaInsets();
@@ -24,8 +25,9 @@ export const OnboardingLayout = ({
   return (
     <View style={[OnboardingLayoutStyle.container, { paddingTop: top }]}>
       <View style={OnboardingLayoutStyle.header}>
+        {/* The first page opens the app, there's nothing to go back to */}
         <View style={OnboardingLayoutStyle.headerSide}>
-          <BackButton />
+          {step > 1 && <BackButton />}
         </View>
         <View style={OnboardingLayoutStyle.dots}>
           {Array.from({ length: totalSteps }, (_, index) => (
@@ -94,6 +96,16 @@ export const OnboardingLayout = ({
           onPress={onPressButton}
           style={OnboardingLayoutStyle.button}
         />
+        {!!onPressLogin && (
+          <TouchableOpacity
+            activeOpacity={0.7}
+            hitSlop={10}
+            onPress={onPressLogin}
+            style={OnboardingLayoutStyle.login}
+          >
+            <Text style={OnboardingLayoutStyle.loginText}>Login</Text>
+          </TouchableOpacity>
+        )}
       </View>
     </View>
   );

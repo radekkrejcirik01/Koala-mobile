@@ -90,5 +90,15 @@ export const useOnboardingLayoutStyle = createStyles((colors) => ({
   button: {
     height: 54,
     borderRadius: 16
+  },
+  // Like the Log in screen's link to sign up
+  login: {
+    marginTop: 16,
+    alignSelf: 'center'
+  },
+  loginText: {
+    fontSize: 15,
+    fontWeight: '600',
+    color: colors.accent
   }
 }));

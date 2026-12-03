@@ -40,12 +40,16 @@ import { EmotionPillLayout } from '@components/chat/EmotionMessageItem/EmotionMe
 import { shouldShowChatSeparator } from '@functions/shouldShowChatSeparator';
 import { getChatSeparatorTime } from '@functions/getChatSeparatorTime';
 import { isTextEmoji } from '@functions/isTextEmoji';
+import { ProfilePhoto } from '@components/general/ProfilePhoto/ProfilePhoto';
+import { ShareButton } from '@components/home/ShareButton/ShareButton';
 import { PersistStorage } from '@utils/PersistStorage/PersistStorage';
 import { PersistStorageKeys } from '@utils/PersistStorage/PersistStorage.enum';
 
 export const ChatList = ({
   listRef,
   messages,
+  empty,
+  onPressShare,
   lastReadId,
   highlightId,
   bubbleColor,
@@ -497,6 +501,31 @@ export const ChatList = ({
           />
         </View>
       </GestureDetector>
+
+      {/* After the list so it's on top and its button gets the taps, inside
+          the inverted list it would be upside down */}
+      {empty && (
+        <View pointerEvents="box-none" style={ChatListStyle.emptyView}>
+          <View pointerEvents="none" style={ChatListStyle.emptyInfo}>
+            <ProfilePhoto
+              name={name}
+              photo={profilePhoto}
+              size={72}
+              acronymStyle={ChatListStyle.emptyPhoto}
+            />
+            <Text style={ChatListStyle.emptyName}>{name}</Text>
+            <Text style={ChatListStyle.emptyText}>
+              You're now friends.{'\n'}Say hi 👋 or share how you feel
+            </Text>
+          </View>
+          {!!onPressShare && (
+            <ShareButton
+              onPress={onPressShare}
+              style={ChatListStyle.emptyShare}
+            />
+          )}
+        </View>
+      )}
 
       <MessageMenu
         target={menuTarget}

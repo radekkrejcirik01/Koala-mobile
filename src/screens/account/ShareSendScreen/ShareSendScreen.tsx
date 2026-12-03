@@ -111,7 +111,7 @@ export const ShareSendScreen = ({
           ) : (
             <View style={ShareSendScreenStyle.centerView}>
               <Text style={ShareSendScreenStyle.listEmptyText}>
-                Add friends to start sharing
+                No friends yet..
               </Text>
             </View>
           )
