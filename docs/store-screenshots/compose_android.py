@@ -1,8 +1,9 @@
 """Frames raw Android emulator captures into Google Play screenshots.
 
-Usage: python compose_android.py <raw_dir> <out_dir>
+Usage: python compose_android.py <raw_dir> <out_dir> [light|dark]
 Writes phone screenshots (1080x1920), the feature graphic (1024x500)
-and _overview.png.
+and _overview.png. Dark matches the app's dark mode background, for captures
+made in dark mode.
 """
 import os
 import sys
@@ -12,12 +13,20 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 from slides import SLIDES
 
 RAW, OUT = sys.argv[1], sys.argv[2]
+DARK = len(sys.argv) > 3 and sys.argv[3] == 'dark'
 W, H = 1080, 1920
-BG, INK, MUTED = '#fbefd7', '#050210', '#8a7d68'
+# Background, headline, subtitle, phone rim and shadow. Dark uses the app's
+# dark theme background and text colors from src/theme.ts
+if DARK:
+    BG, INK, MUTED, RIM, SHADOW = '#2f2f46', '#ffffff', '#acacc3', '#5a5a77', '#0d0d18'
+else:
+    BG, INK, MUTED, RIM, SHADOW = '#fbefd7', '#050210', '#8a7d68', '#e6d7b8', '#1d1830'
 FONT = '/System/Library/Fonts/SFNSRounded.ttf'
 SCREEN_W, BEZEL, RADIUS = 760, 16, 70
+# The dark room is cut out, so it sits on the dark background
 ROOM = os.path.join(os.path.dirname(__file__),
-                    '../../src/assets/illustrations/room.jpg')
+                    '../../src/assets/illustrations/'
+                    + ('room-dark.png' if DARK else 'room.jpg'))
 
 
 def font(size, weight):
@@ -51,11 +60,11 @@ for name, title, sub in SLIDES:
     ImageDraw.Draw(shadow).rounded_rectangle(
         (x + 8, y + 30, x + pw - 8, y + ph + 30), RADIUS + BEZEL, fill=45)
     shadow = shadow.filter(ImageFilter.GaussianBlur(40))
-    canvas.paste(Image.new('RGB', (W, H), '#1d1830'), (0, 0), shadow)
+    canvas.paste(Image.new('RGB', (W, H), SHADOW), (0, 0), shadow)
 
     d = ImageDraw.Draw(canvas)
     d.rounded_rectangle((x - 3, y - 3, x + pw + 3, y + ph + 3),
-                        RADIUS + BEZEL + 3, fill='#e6d7b8')
+                        RADIUS + BEZEL + 3, fill=RIM)
     d.rounded_rectangle((x, y, x + pw, y + ph), RADIUS + BEZEL, fill='#111015')
     mask = Image.new('L', shot.size, 0)
     ImageDraw.Draw(mask).rounded_rectangle(
@@ -76,10 +85,10 @@ for name, title, sub in SLIDES:
 # Feature graphic
 FW, FH = 1024, 500
 graphic = Image.new('RGB', (FW, FH), BG)
-room = Image.open(ROOM).convert('RGB')
+room = Image.open(ROOM).convert('RGBA')
 rw = 500
 room = room.resize((rw, round(room.height * rw / room.width)), Image.LANCZOS)
-graphic.paste(room, (FW - rw - 16, (FH - room.height) // 2))
+graphic.paste(room, (FW - rw - 16, (FH - room.height) // 2), room)
 d = ImageDraw.Draw(graphic)
 d.text((60, 150), 'Koala', font=font(104, 'Bold'), fill=INK)
 d.multiline_text((64, 285), 'Share how you feel\nwith your closest\nfriends',

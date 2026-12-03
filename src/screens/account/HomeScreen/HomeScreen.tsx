@@ -63,7 +63,7 @@ export const HomeScreen = (): React.JSX.Element => {
       {/* A frosted bar the chats slide under, tinted with the background.
           The progressive view fully blurred with no fade, the regular one
           tints the background a different shade. Android's blur always adds
-          a grey tint, so it gets a see-through bar instead */}
+          a grey tint, so it gets a solid bar instead */}
       {Platform.OS === 'ios' ? (
         <ProgressiveBlurView
           blurAmount={5}
@@ -80,7 +80,7 @@ export const HomeScreen = (): React.JSX.Element => {
             HomeScreenStyle.topBlur,
             {
               height: headerHeight,
-              backgroundColor: `${theme.colors.background}d9`
+              backgroundColor: theme.colors.background
             }
           ]}
         />

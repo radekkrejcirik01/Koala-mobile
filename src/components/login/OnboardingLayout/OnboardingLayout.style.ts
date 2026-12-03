@@ -63,7 +63,9 @@ export const useOnboardingLayoutStyle = createStyles((colors) => ({
     alignItems: 'center',
     justifyContent: 'center'
   },
+  // A set color, without one Android draws the emoji see-through
   itemEmoji: {
+    color: colors.text,
     fontSize: 24
   },
   itemTextView: {

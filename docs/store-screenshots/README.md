@@ -169,6 +169,16 @@ so if an avatar is missing, run the capture again.
 ```bash
 cd docs/store-screenshots
 /tmp/screenshots-venv/bin/python compose_ios.py /tmp/screenshots/raw/ios ~/Desktop/Koala-AppStore
+```
+
+For dark mode screenshots, switch the app to Dark before capturing (Profile →
+Theme, or `AppearanceService.set(Appearances.DARK)` in the driver) and pass
+`dark`, so the frame uses the app's dark background `#2f2f46` and light text.
+The Play feature graphic then uses the cut-out `room-dark.png`:
+
+```bash
+/tmp/screenshots-venv/bin/python compose_ios.py /tmp/screenshots/raw/ios ~/Desktop/Koala-AppStore dark
+/tmp/screenshots-venv/bin/python compose_android.py /tmp/screenshots/raw/android ~/Desktop/Koala-PlayStore dark
 /tmp/screenshots-venv/bin/python compose_android.py /tmp/screenshots/raw/android ~/Desktop/Koala-PlayStore
 ```
 

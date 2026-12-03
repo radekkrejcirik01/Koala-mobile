@@ -1,7 +1,8 @@
 """Frames raw iOS simulator captures into App Store screenshots.
 
-Usage: python compose_ios.py <raw_dir> <out_dir>
+Usage: python compose_ios.py <raw_dir> <out_dir> [light|dark]
 Writes 6.9" (1320x2868) and 6.3" (1206x2622) sets plus _overview.png.
+Dark matches the app's dark mode background, for captures made in dark mode.
 """
 import os
 import sys
@@ -11,8 +12,14 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 from slides import SLIDES
 
 RAW, OUT = sys.argv[1], sys.argv[2]
+DARK = len(sys.argv) > 3 and sys.argv[3] == 'dark'
 W, H = 1320, 2868
-BG, INK, MUTED = '#fbefd7', '#050210', '#8a7d68'
+# Background, headline, subtitle, phone rim and shadow. Dark uses the app's
+# dark theme background and text colors from src/theme.ts
+if DARK:
+    BG, INK, MUTED, RIM, SHADOW = '#2f2f46', '#ffffff', '#acacc3', '#5a5a77', '#0d0d18'
+else:
+    BG, INK, MUTED, RIM, SHADOW = '#fbefd7', '#050210', '#8a7d68', '#e6d7b8', '#1d1830'
 FONT = '/System/Library/Fonts/SFNSRounded.ttf'
 SCREEN_W, BEZEL, RADIUS = 930, 20, 128
 
@@ -43,11 +50,11 @@ for name, title, sub in SLIDES:
     ImageDraw.Draw(shadow).rounded_rectangle(
         (x + 10, y + 40, x + pw - 10, y + ph + 40), RADIUS + BEZEL, fill=45)
     shadow = shadow.filter(ImageFilter.GaussianBlur(50))
-    canvas.paste(Image.new('RGB', (W, H), '#1d1830'), (0, 0), shadow)
+    canvas.paste(Image.new('RGB', (W, H), SHADOW), (0, 0), shadow)
 
     d = ImageDraw.Draw(canvas)
     d.rounded_rectangle((x - 4, y - 4, x + pw + 4, y + ph + 4),
-                        RADIUS + BEZEL + 4, fill='#e6d7b8')
+                        RADIUS + BEZEL + 4, fill=RIM)
     d.rounded_rectangle((x, y, x + pw, y + ph), RADIUS + BEZEL, fill='#111015')
     mask = Image.new('L', shot.size, 0)
     ImageDraw.Draw(mask).rounded_rectangle(

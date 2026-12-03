@@ -751,7 +751,7 @@ export const ChatScreen = ({ route }: ChatScreenProps): React.JSX.Element => {
       {/* A frosted bar the messages slide under, tinted with the background.
           The progressive view fully blurred with no fade, the regular one
           tints the background a different shade. Android's blur always adds
-          a grey tint, so it gets a see-through bar instead */}
+          a grey tint, so it gets a solid bar instead */}
       {Platform.OS === 'ios' ? (
         <ProgressiveBlurView
           blurAmount={20}
@@ -770,7 +770,7 @@ export const ChatScreen = ({ route }: ChatScreenProps): React.JSX.Element => {
             ChatScreenStyle.topBlur,
             {
               height: headerHeight,
-              backgroundColor: `${chatBackground ?? theme.colors.background}d9`
+              backgroundColor: chatBackground ?? theme.colors.background
             }
           ]}
         />
