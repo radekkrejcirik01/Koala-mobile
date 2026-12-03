@@ -275,10 +275,16 @@ export const ChatScreen = ({ route }: ChatScreenProps): React.JSX.Element => {
                 .find((item) => item.message === received.message)?.id
             : undefined;
 
+        // In its place by id, as events can come out of order, e.g. an
+        // emotion's note before the emotion
+        const index = loaded.findIndex((item) => item.id < received.id);
+        const position = index < 0 ? loaded.length : index;
+
         return [
           ...sending.filter((item) => item.id !== tempId),
+          ...loaded.slice(0, position),
           received,
-          ...loaded
+          ...loaded.slice(position)
         ];
       });
 
@@ -670,6 +676,16 @@ export const ChatScreen = ({ route }: ChatScreenProps): React.JSX.Element => {
     [messages, removeMessage]
   );
 
+  // The Share screen, sending straight to this friend
+  const shareEmotion = useCallback(
+    () =>
+      navigateTo(AccountStackNavigatorEnum.ShareStack, {
+        screen: AccountStackNavigatorEnum.ShareScreen,
+        params: { friend: { id: friendId, name } }
+      }),
+    [friendId, name, navigateTo]
+  );
+
   return (
     <View
       style={[
@@ -763,6 +779,7 @@ export const ChatScreen = ({ route }: ChatScreenProps): React.JSX.Element => {
           username={friend.username ?? ''}
           name={name}
           profilePhoto={friend.profilePhoto}
+          onPressEmotion={shareEmotion}
           onPress={
             friend.name
               ? () =>

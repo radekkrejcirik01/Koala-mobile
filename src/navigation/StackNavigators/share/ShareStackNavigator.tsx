@@ -18,7 +18,7 @@ export const ShareStackNavigator = (): React.JSX.Element => (
   >
     <ShareStack.Screen
       name={AccountStackNavigatorEnum.ShareScreen}
-      component={ShareScreen}
+      component={ShareScreen as unknown as React.ComponentType}
     />
     <ShareStack.Screen
       name={AccountStackNavigatorEnum.ShareSendScreen}

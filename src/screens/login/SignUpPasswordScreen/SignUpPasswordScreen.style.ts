@@ -1,6 +1,6 @@
 import { createStyles } from '@utils/general/createStyles';
 
-export const useFourthScreenStyle = createStyles((colors) => ({
+export const useSignUpPasswordScreenStyle = createStyles((colors) => ({
   button: {
     height: 54,
     borderRadius: 16

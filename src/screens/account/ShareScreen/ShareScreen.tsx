@@ -31,6 +31,7 @@ import { HomeButton } from '@components/home/HomeButton/HomeButton';
 import { ScreenHeader } from '@components/general/ScreenHeader/ScreenHeader';
 import { AccountStackNavigatorEnum } from '@navigation/StackNavigators/account/AccountStackNavigator.enum';
 import { useShareScreenStyle } from '@screens/account/ShareScreen/ShareScreen.style';
+import { ShareScreenProps } from '@screens/account/ShareScreen/ShareScreen.props';
 
 // The backend's limit for a note
 const NOTE_MAX_LENGTH = 512;
@@ -47,8 +48,9 @@ const getStartPosition = (): number => {
   return index < 0 ? DEFAULT_POSITION : index;
 };
 
-export const ShareScreen = (): JSX.Element => {
+export const ShareScreen = ({ route }: ShareScreenProps): JSX.Element => {
   const ShareScreenStyle = useShareScreenStyle();
+  const friend = route.params?.friend;
   const { top, bottom } = useSafeAreaInsets();
   const theme = useTheme();
   const { navigateTo, dismiss } = useNavigation();
@@ -121,8 +123,9 @@ export const ShareScreen = (): JSX.Element => {
     });
   }, [navigateTo, selectedConfig.type, trimmedNote]);
 
-  // Saves the emotion only to the user's own history, without sharing it
-  const onLogOnly = useCallback(() => {
+  // Saves the emotion to the user's own history, and shares it with the
+  // friend when opened from a chat
+  const save = useCallback(() => {
     if (sending) {
       return;
     }
@@ -133,13 +136,13 @@ export const ShareScreen = (): JSX.Element => {
     postRequest<ResponseInterface, EmotionMessagePostInterface>(
       'chats/emotion',
       {
-        ids: [],
+        ids: friend ? [friend.id] : [],
         message: selectedConfig.message,
         emotion: selectedConfig.type,
         note: trimmedNote || undefined
       }
     ).subscribe((response: ResponseInterface) => {
-      // Keeps Saving... on screen for a moment until the close, so it
+      // Keeps Saving... or Sending... on screen for a moment until the close, so it
       // doesn't feel abrupt when the request is quick
       if (response?.status === 'success') {
         const elapsed = Date.now() - startedAt;
@@ -151,9 +154,13 @@ export const ShareScreen = (): JSX.Element => {
       }
 
       setSending(false);
-      Alert.alert('Failed to save. Please try again.');
+      Alert.alert(
+        friend
+          ? 'Failed to send. Please try again.'
+          : 'Failed to save. Please try again.'
+      );
     });
-  }, [dismiss, selectedConfig, sending, setSending, trimmedNote]);
+  }, [dismiss, friend, selectedConfig, sending, setSending, trimmedNote]);
 
   return (
     <View
@@ -213,15 +220,31 @@ export const ShareScreen = (): JSX.Element => {
         </EmotionSlider>
       </Pressable>
       <View style={ShareScreenStyle.nextButtonView}>
-        <HomeButton
-          text={sending ? 'Saving...' : 'Log only'}
-          onPress={onLogOnly}
-        />
-        <HomeButton
-          text="Next"
-          onPress={onNext}
-          style={ShareScreenStyle.nextButton}
-        />
+        {friend ? (
+          <HomeButton
+            text={
+              sending
+                ? 'Sending...'
+                : friend.name
+                ? `Send to ${friend.name}`
+                : 'Send'
+            }
+            onPress={save}
+            style={ShareScreenStyle.nextButton}
+          />
+        ) : (
+          <>
+            <HomeButton
+              text={sending ? 'Saving...' : 'Log only'}
+              onPress={save}
+            />
+            <HomeButton
+              text="Next"
+              onPress={onNext}
+              style={ShareScreenStyle.nextButton}
+            />
+          </>
+        )}
       </View>
     </View>
   );

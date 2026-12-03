@@ -1,7 +1,7 @@
 import COLORS from '@constants/COLORS';
 import { createStyles } from '@utils/general/createStyles';
 
-export const useFirstScreenStyle = createStyles((colors, isDark) => ({
+export const useWelcomeScreenStyle = createStyles((colors, isDark) => ({
   background: {
     flex: 1,
     backgroundColor: colors.background

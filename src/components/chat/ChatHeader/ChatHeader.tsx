@@ -1,5 +1,6 @@
 import React, { JSX, useCallback, useEffect, useState } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
+import { HapticFeedbackTypes, trigger } from 'react-native-haptic-feedback';
 import { useTheme } from '@hooks/useTheme';
 import { useChatHeaderStyle } from '@components/chat/ChatHeader/ChatHeader.style';
 import {
@@ -13,6 +14,7 @@ import { ResponseLastOnlineGetInterface } from '@interfaces/response/Response.in
 import { getChatOnlineStatus } from '@functions/getChatOnlineStatus';
 import { BackButton } from '@components/general/BackButton/BackButton';
 import { LiveEventType } from '@enums/LiveEventType';
+import { EmotionIcon } from '@components/emotions/EmotionIcon/EmotionIcon';
 
 interface OnlineStatus {
   online: boolean;
@@ -25,7 +27,8 @@ export const ChatHeader = ({
   username,
   name,
   profilePhoto,
-  onPress
+  onPress,
+  onPressEmotion
 }: ChatHeaderProps): JSX.Element => {
   const ChatHeaderStyle = useChatHeaderStyle();
   const theme = useTheme();
@@ -105,6 +108,20 @@ export const ChatHeader = ({
           </View>
         </TouchableOpacity>
       </View>
+      {!!onPressEmotion && (
+        <TouchableOpacity
+          activeOpacity={0.5}
+          hitSlop={10}
+          onPress={() => {
+            // Like the Home screen's share button
+            trigger(HapticFeedbackTypes.impactMedium);
+            onPressEmotion();
+          }}
+          accessibilityLabel="Share emotion"
+        >
+          <EmotionIcon size={37} />
+        </TouchableOpacity>
+      )}
     </View>
   );
 };

@@ -82,7 +82,7 @@ export const LoginScreen = (): JSX.Element => {
   }, [navigateTo, username]);
 
   const onPressSignUp = useCallback(() => {
-    navigateTo(LoginStackNavigatorEnum.SecondScreen);
+    navigateTo(LoginStackNavigatorEnum.OnboardingShareScreen);
   }, [navigateTo]);
 
   return (

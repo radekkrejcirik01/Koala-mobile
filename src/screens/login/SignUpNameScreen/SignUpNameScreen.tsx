@@ -5,13 +5,13 @@ import { useNavigation } from '@hooks/useNavigation';
 import { RootStackNavigatorEnum } from '@navigation/RootNavigator/RootStackNavigator.enum';
 import { LoginStackNavigatorEnum } from '@navigation/StackNavigators/login/LoginStackNavigator.enum';
 import { setNameAction } from '@store/NewAccountReducer';
-import { SecondScreenStyle } from '@screens/login/SecondScreen/SecondScreen.style';
+import { SignUpNameScreenStyle } from '@screens/login/SignUpNameScreen/SignUpNameScreen.style';
 import { Button } from '@components/general/Button/Button';
 import { AuthLayout } from '@components/login/AuthLayout/AuthLayout';
 import { AuthInput } from '@components/login/AuthInput/AuthInput';
 import { removeSpaces } from '@functions/removeSpaces';
 
-export const SecondScreen = (): JSX.Element => {
+export const SignUpNameScreen = (): JSX.Element => {
   const dispatch = useDispatch();
   const { navigateTo } = useNavigation(RootStackNavigatorEnum.LoginStack);
 
@@ -32,7 +32,7 @@ export const SecondScreen = (): JSX.Element => {
 
     dispatch(setNameAction(name));
 
-    navigateTo(LoginStackNavigatorEnum.ThirdScreen);
+    navigateTo(LoginStackNavigatorEnum.SignUpUsernameScreen);
   }, [dispatch, name, navigateTo]);
 
   return (
@@ -44,7 +44,7 @@ export const SecondScreen = (): JSX.Element => {
         <Button
           title="Continue"
           onPress={onPressNext}
-          style={SecondScreenStyle.button}
+          style={SignUpNameScreenStyle.button}
         />
       }
     >

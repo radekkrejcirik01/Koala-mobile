@@ -5,6 +5,8 @@ export interface ChatHeaderProps {
   profilePhoto?: string;
   // Opens the chat settings, not set until the friend is loaded
   onPress?: () => void;
+  // Opens the Share screen for this friend
+  onPressEmotion?: () => void;
 }
 
 export const ChatHeaderDefaultProps: Omit<
@@ -12,5 +14,6 @@ export const ChatHeaderDefaultProps: Omit<
   'chatUserId' | 'username' | 'name'
 > = {
   profilePhoto: null,
-  onPress: undefined
+  onPress: undefined,
+  onPressEmotion: undefined
 };

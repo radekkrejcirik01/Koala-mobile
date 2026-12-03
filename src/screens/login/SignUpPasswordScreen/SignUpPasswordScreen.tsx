@@ -11,7 +11,7 @@ import { PersistStorage } from '@utils/PersistStorage/PersistStorage';
 import { PersistStorageKeys } from '@utils/PersistStorage/PersistStorage.enum';
 import { PreloadService } from '@utils/general/PreloadService';
 import { ReducerProps } from '@store/index/index.props';
-import { useFourthScreenStyle } from '@screens/login/FourthScreen/FourthScreen.style';
+import { useSignUpPasswordScreenStyle } from '@screens/login/SignUpPasswordScreen/SignUpPasswordScreen.style';
 import { RootStackNavigatorEnum } from '@navigation/RootNavigator/RootStackNavigator.enum';
 import { LoginStackNavigatorEnum } from '@navigation/StackNavigators/login/LoginStackNavigator.enum';
 import { Button } from '@components/general/Button/Button';
@@ -20,8 +20,8 @@ import { AuthInput } from '@components/login/AuthInput/AuthInput';
 import { PasswordStrength } from '@components/login/PasswordStrength/PasswordStrength';
 import { PASSWORD_MAX_LENGTH } from '@constants/AUTH';
 
-export const FourthScreen = (): JSX.Element => {
-  const FourthScreenStyle = useFourthScreenStyle();
+export const SignUpPasswordScreen = (): JSX.Element => {
+  const SignUpPasswordScreenStyle = useSignUpPasswordScreenStyle();
   const { name, username } = useSelector(
     (state: ReducerProps) => state.newAccount
   );
@@ -90,12 +90,12 @@ export const FourthScreen = (): JSX.Element => {
       totalSteps={4}
       footer={
         <>
-          <Text style={FourthScreenStyle.privacyPolicyText}>
+          <Text style={SignUpPasswordScreenStyle.privacyPolicyText}>
             By creating an account you agree to our{' '}
             <Text
               suppressHighlighting
               onPress={openPrivacyPolicy}
-              style={FourthScreenStyle.privacyPolicyLink}
+              style={SignUpPasswordScreenStyle.privacyPolicyLink}
             >
               Privacy Policy
             </Text>
@@ -104,7 +104,7 @@ export const FourthScreen = (): JSX.Element => {
             title="Create account"
             posting={posting}
             onPress={createAccount}
-            style={FourthScreenStyle.button}
+            style={SignUpPasswordScreenStyle.button}
           />
         </>
       }

@@ -11,6 +11,8 @@ export const useChatHeaderStyle = createStyles((colors) => ({
     justifyContent: 'space-between'
   },
   centerRow: {
+    // A long name gives way to the emotion button
+    flexShrink: 1,
     flexDirection: 'row',
     alignItems: 'center'
   },

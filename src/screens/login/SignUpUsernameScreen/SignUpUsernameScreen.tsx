@@ -6,7 +6,7 @@ import { RootStackNavigatorEnum } from '@navigation/RootNavigator/RootStackNavig
 import { LoginStackNavigatorEnum } from '@navigation/StackNavigators/login/LoginStackNavigator.enum';
 import { setUsernameAction } from '@store/NewAccountReducer';
 import { ReducerProps } from '@store/index/index.props';
-import { ThirdScreenStyle } from '@screens/login/ThirdScreen/ThirdScreen.style';
+import { SignUpUsernameScreenStyle } from '@screens/login/SignUpUsernameScreen/SignUpUsernameScreen.style';
 import { Button } from '@components/general/Button/Button';
 import { AuthLayout } from '@components/login/AuthLayout/AuthLayout';
 import { AuthInput } from '@components/login/AuthInput/AuthInput';
@@ -15,7 +15,7 @@ import { ResponseInterface } from '@interfaces/response/Response.interface';
 import { UsernamePostInterface } from '@interfaces/post/Post.interface';
 import { removeSpaces } from '@functions/removeSpaces';
 
-export const ThirdScreen = (): JSX.Element => {
+export const SignUpUsernameScreen = (): JSX.Element => {
   const dispatch = useDispatch();
   const { navigateTo } = useNavigation(RootStackNavigatorEnum.LoginStack);
 
@@ -59,7 +59,7 @@ export const ThirdScreen = (): JSX.Element => {
       }
 
       dispatch(setUsernameAction(username));
-      navigateTo(LoginStackNavigatorEnum.FourthScreen);
+      navigateTo(LoginStackNavigatorEnum.SignUpPasswordScreen);
     });
   }, [dispatch, navigateTo, posting, username]);
 
@@ -74,7 +74,7 @@ export const ThirdScreen = (): JSX.Element => {
           title="Continue"
           posting={posting}
           onPress={onPressNext}
-          style={ThirdScreenStyle.button}
+          style={SignUpUsernameScreenStyle.button}
         />
       }
     >

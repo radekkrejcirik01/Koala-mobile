@@ -5,11 +5,13 @@ import {
   NavigatorScreenOptions,
   NoHeader
 } from '@navigation/RootNavigator/RootStackNavigator.options';
-import { FirstScreen } from '@screens/login/FirstScreen/FirstScreen';
+import { WelcomeScreen } from '@screens/login/WelcomeScreen/WelcomeScreen';
 import { LoginStackNavigatorEnum } from '@navigation/StackNavigators/login/LoginStackNavigator.enum';
-import { SecondScreen } from '@screens/login/SecondScreen/SecondScreen';
-import { ThirdScreen } from '@screens/login/ThirdScreen/ThirdScreen';
-import { FourthScreen } from '@screens/login/FourthScreen/FourthScreen';
+import { OnboardingShareScreen } from '@screens/login/OnboardingShareScreen/OnboardingShareScreen';
+import { OnboardingSupportScreen } from '@screens/login/OnboardingSupportScreen/OnboardingSupportScreen';
+import { SignUpNameScreen } from '@screens/login/SignUpNameScreen/SignUpNameScreen';
+import { SignUpUsernameScreen } from '@screens/login/SignUpUsernameScreen/SignUpUsernameScreen';
+import { SignUpPasswordScreen } from '@screens/login/SignUpPasswordScreen/SignUpPasswordScreen';
 import { PrivacyPolicyScreen } from '@screens/login/PrivacyPolicyScreen/PrivacyPolicyScreen';
 import { LoginScreen } from '@screens/login/LoginScreen/LoginScreen';
 import { ForgotPasswordScreen } from '@screens/login/ForgotPasswordScreen/ForgotPasswordScreen';
@@ -20,23 +22,33 @@ const Login = createNativeStackNavigator<ParamListBase>();
 export const LoginStackNavigator = (): JSX.Element => (
   <Login.Navigator id="loginStack" screenOptions={NavigatorScreenOptions}>
     <Login.Screen
-      name={LoginStackNavigatorEnum.FirstScreen}
-      component={FirstScreen}
+      name={LoginStackNavigatorEnum.WelcomeScreen}
+      component={WelcomeScreen}
       options={NoHeader}
     />
     <Login.Screen
-      name={LoginStackNavigatorEnum.SecondScreen}
-      component={SecondScreen}
+      name={LoginStackNavigatorEnum.OnboardingShareScreen}
+      component={OnboardingShareScreen}
       options={NoHeader}
     />
     <Login.Screen
-      name={LoginStackNavigatorEnum.ThirdScreen}
-      component={ThirdScreen}
+      name={LoginStackNavigatorEnum.OnboardingSupportScreen}
+      component={OnboardingSupportScreen}
       options={NoHeader}
     />
     <Login.Screen
-      name={LoginStackNavigatorEnum.FourthScreen}
-      component={FourthScreen}
+      name={LoginStackNavigatorEnum.SignUpNameScreen}
+      component={SignUpNameScreen}
+      options={NoHeader}
+    />
+    <Login.Screen
+      name={LoginStackNavigatorEnum.SignUpUsernameScreen}
+      component={SignUpUsernameScreen}
+      options={NoHeader}
+    />
+    <Login.Screen
+      name={LoginStackNavigatorEnum.SignUpPasswordScreen}
+      component={SignUpPasswordScreen}
       options={NoHeader}
     />
     <Login.Screen
