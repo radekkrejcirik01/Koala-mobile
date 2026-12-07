@@ -1,9 +1,13 @@
-import React, { useCallback, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Platform, RefreshControl, Text, View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { useSelector } from 'react-redux';
 import { HapticFeedbackTypes, trigger } from 'react-native-haptic-feedback';
-import { FlashList, ListRenderItemInfo } from '@shopify/flash-list';
+import {
+  FlashList,
+  FlashListRef,
+  ListRenderItemInfo
+} from '@shopify/flash-list';
 import { useNavigation } from '@hooks/useNavigation';
 import { getRequest } from '@utils/Axios/Axios.service';
 import { NotificationsService } from '@utils/general/NotificationsService';
@@ -39,6 +43,19 @@ export const ChatsList = ({
   const [height, setHeight] = useState<number>(0);
 
   const hasMore = useRef<boolean>(false);
+  const listRef = useRef<FlashListRef<ChatInterface>>(null);
+  const wasRefreshing = useRef<boolean>(false);
+
+  // iOS leaves the list pulled down by the spinner's height when refreshing
+  // ends with a top inset, so the spinner stays visible under the header
+  useEffect(() => {
+    if (Platform.OS === 'ios' && wasRefreshing.current && !refreshing) {
+      listRef.current
+        ?.getNativeScrollRef()
+        ?.scrollTo({ y: -topInset, animated: true });
+    }
+    wasRefreshing.current = refreshing;
+  }, [refreshing, topInset]);
 
   // The next page starts after the given chat
   const loadChats = useCallback((last?: ChatInterface) => {
@@ -175,6 +192,7 @@ export const ChatsList = ({
       style={ChatsListStyle.container}
     >
       <FlashList
+        ref={listRef}
         data={chats}
         renderItem={renderItem}
         extraData={typingIds}
