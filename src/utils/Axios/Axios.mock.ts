@@ -44,7 +44,13 @@ const FRIENDS = [
 
 const friend = (id: number) => FRIENDS.find((item) => item.id === id);
 
-type Message = [senderId: number, message: string, reaction?: string];
+// replyTo is the index of an earlier message in the same episode
+type Message = [
+  senderId: number,
+  message: string,
+  reaction?: string,
+  replyTo?: number
+];
 
 // A mood one of you shared, the support for it and the talk that followed
 interface Episode {
@@ -106,7 +112,7 @@ const CHATS: Chat[] = [
           [3, 'Could not sleep again, my brain was so loud at 3am'],
           [1, 'Ugh, the worst. The work stuff?'],
           [3, 'Yeah, they moved the deadline up', '😢'],
-          [1, 'Want me to bring you coffee at lunch?'],
+          [1, 'Want me to bring you coffee at lunch?', undefined, 0],
           [3, 'You are the best, yes please ☕️']
         ]
       }
@@ -399,12 +405,21 @@ const getMessages = (chat: Chat) =>
         time: ago(start)
       },
       ...episode.messages.map(
-        ([senderId, message, reaction]: Message, index: number) => ({
+        ([senderId, message, reaction, replyTo]: Message, index: number) => ({
           id: emotionId + 2 + index,
           type: MessageType.Message,
           senderId,
           message,
           reaction,
+          replyTo:
+            replyTo === undefined
+              ? undefined
+              : {
+                  id: emotionId + 2 + replyTo,
+                  senderId: episode.messages[replyTo][0],
+                  type: MessageType.Message,
+                  message: episode.messages[replyTo][1]
+                },
           time: ago(start - 2 - index)
         })
       )
@@ -453,8 +468,9 @@ const MOOD_PATTERN = [
   EmotionType.Good
 ];
 
+// Fills the rest of the current week too, so the weekly chart isn't half empty
 const getEmotions = (from: number, to: number) => {
-  const end = Math.min(to, moment().unix());
+  const end = Math.min(to, moment().endOf('isoWeek').unix());
   const emotions = [];
   let day = moment.unix(from);
   let index = 0;
@@ -539,6 +555,30 @@ const route = (method: string, endpoint: string) => {
     return success({
       data: messages.slice().reverse(),
       lastReadId: chat.seen ? undefined : messages[messages.length - 2]?.id
+    });
+  }
+  // Newest first, everything fits the first page
+  if (/^chats\/\d+\/emotions$/.test(path)) {
+    const chat = CHATS.find(
+      (item: Chat) => item.friendId === Number(path.split('/')[1])
+    );
+    if (!chat || params.lastId) {
+      return success();
+    }
+
+    const emotions = getMessages(chat).filter(
+      (item) => item.type === MessageType.Emotion
+    );
+    const userCount = emotions.filter((item) => item.senderId === ME.id).length;
+    return success({
+      data: emotions
+        .filter(
+          (item) =>
+            !params.senderId || item.senderId === Number(params.senderId)
+        )
+        .reverse(),
+      userCount,
+      friendCount: emotions.length - userCount
     });
   }
   if (path.startsWith('last-online/')) {

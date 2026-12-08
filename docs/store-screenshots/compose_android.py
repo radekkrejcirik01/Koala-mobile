@@ -18,7 +18,7 @@ W, H = 1080, 1920
 # Background, headline, subtitle, phone rim and shadow. Dark uses the app's
 # dark theme background and text colors from src/theme.ts
 if DARK:
-    BG, INK, MUTED, RIM, SHADOW = '#2f2f46', '#ffffff', '#acacc3', '#5a5a77', '#0d0d18'
+    BG, INK, MUTED, RIM, SHADOW = '#16120f', '#ffffff', '#b8b8b8', '#3d3632', '#000000'
 else:
     BG, INK, MUTED, RIM, SHADOW = '#fbefd7', '#050210', '#8a7d68', '#e6d7b8', '#1d1830'
 FONT = '/System/Library/Fonts/SFNSRounded.ttf'
@@ -42,11 +42,12 @@ os.makedirs(PHONE, exist_ok=True)
 frames = []
 for name, title, sub in SLIDES:
     shot = Image.open(os.path.join(RAW, f'{name}.png')).convert('RGB')
-    # Hide the system "no screen lock" icon next to the clock, measured on a
-    # 1344 px wide Pixel 8 Pro and scaled for other emulators
-    k = shot.width / 1344
+    # Hide the system icons next to the clock (settings gear and "no screen
+    # lock" shield), measured on a 1080 px wide Pixel 9 and scaled for other
+    # emulators
+    k = shot.width / 1080
     ImageDraw.Draw(shot).rectangle(
-        (round(170 * k), round(30 * k), round(255 * k), round(115 * k)),
+        (round(125 * k), round(20 * k), round(240 * k), round(120 * k)),
         fill=shot.getpixel((round(300 * k), round(72 * k))))
 
     canvas = Image.new('RGB', (W, H), BG)

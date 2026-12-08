@@ -17,7 +17,7 @@ W, H = 1320, 2868
 # Background, headline, subtitle, phone rim and shadow. Dark uses the app's
 # dark theme background and text colors from src/theme.ts
 if DARK:
-    BG, INK, MUTED, RIM, SHADOW = '#2f2f46', '#ffffff', '#acacc3', '#5a5a77', '#0d0d18'
+    BG, INK, MUTED, RIM, SHADOW = '#16120f', '#ffffff', '#b8b8b8', '#3d3632', '#000000'
 else:
     BG, INK, MUTED, RIM, SHADOW = '#fbefd7', '#050210', '#8a7d68', '#e6d7b8', '#1d1830'
 FONT = '/System/Library/Fonts/SFNSRounded.ttf'

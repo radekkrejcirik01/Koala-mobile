@@ -36,7 +36,7 @@ phone run off the bottom edge to keep the app readable at 9:16.
 - Metro running (`yarn start`)
 - iOS: a booted simulator with the dev build installed. Use an iPhone with a
   6.3" screen (e.g. iPhone 18 Pro, captures are 1206 × 2622)
-- Android: the `Pixel_8_Pro` emulator with the dev build installed
+- Android: the `Pixel_9` emulator with the dev build installed
 - Pillow:
 
   ```bash
@@ -47,7 +47,7 @@ phone run off the bottom edge to keep the app readable at 9:16.
 Start the emulator and install the Android build:
 
 ```bash
-~/Library/Android/sdk/emulator/emulator -avd Pixel_8_Pro &
+~/Library/Android/sdk/emulator/emulator -avd Pixel_9 &
 yarn android --no-packager
 ```
 
@@ -81,6 +81,8 @@ import { CommonActions } from '@react-navigation/native';
 import { navigationRef } from '@utils/getCurrentRouteName';
 import { PersistStorage } from '@utils/PersistStorage/PersistStorage';
 import { PersistStorageKeys } from '@utils/PersistStorage/PersistStorage.enum';
+import { AppearanceService } from '@utils/general/AppearanceService';
+import { Appearances } from '@enums/appearance';
 
 // Hides the dev warning toast at the bottom of the screen
 LogBox.ignoreAllLogs();
@@ -89,6 +91,8 @@ LogBox.ignoreAllLogs();
 PersistStorage.setItem(PersistStorageKeys.SWIPE_HINT_SEEN, '1').catch();
 PersistStorage.setItem(PersistStorageKeys.SUPPORT_HINT_SEEN, '1').catch();
 
+const TABS = ['HomeScreen', 'AnalyticsScreen', 'ProfileScreen'];
+
 let last = '';
 
 setInterval(() => {
@@ -96,17 +100,30 @@ setInterval(() => {
     headers: { 'Cache-Control': 'no-cache' }
   })
     .then((response) => response.json())
-    .then(({ key, screen, params }) => {
+    .then(({ key, screen, theme, params }) => {
       if (key === last || !navigationRef.isReady()) {
         return;
       }
       last = key;
+      if (theme === 'light' || theme === 'dark') {
+        AppearanceService.set(
+          theme === 'light' ? Appearances.LIGHT : Appearances.DARK
+        );
+      }
       // Opens the support overlay on the chat's first supportable emotion
       (global as { openSupport?: boolean }).openSupport = !!params?.openSupport;
-      const routes: Array<{ name: string; params?: object }> = [
-        { name: 'HomeScreen' }
+      // Tab screens open their tab, anything else is pushed over Chats
+      const tab = TABS.includes(screen) ? screen : 'HomeScreen';
+      const routes: Array<{ name: string; params?: object; state?: object }> = [
+        {
+          name: 'MainTabs',
+          state: {
+            index: TABS.indexOf(tab),
+            routes: TABS.map((name) => ({ name }))
+          }
+        }
       ];
-      if (screen !== 'HomeScreen') {
+      if (!TABS.includes(screen)) {
         routes.push({ name: screen, params });
       }
       navigationRef.dispatch(
@@ -149,8 +166,10 @@ useEffect(() => {
 
 ## 3. Capture
 
+The store screenshots are always dark mode only, so capture with `THEME=dark`:
+
 ```bash
-docs/store-screenshots/capture.sh both /tmp/screenshots/raw
+THEME=dark docs/store-screenshots/capture.sh both /tmp/screenshots/raw
 ```
 
 Use `ios` or `android` instead of `both` to capture one platform. The script:
@@ -166,21 +185,22 @@ so if an avatar is missing, run the capture again.
 
 ## 4. Compose
 
+Pass `dark`, so the frame uses the app's dark background `#16120f` and light
+text:
+
 ```bash
 cd docs/store-screenshots
-/tmp/screenshots-venv/bin/python compose_ios.py /tmp/screenshots/raw/ios ~/Desktop/Koala-AppStore
-```
-
-For dark mode screenshots, switch the app to Dark before capturing (Profile →
-Theme, or `AppearanceService.set(Appearances.DARK)` in the driver) and pass
-`dark`, so the frame uses the app's dark background `#2f2f46` and light text.
-The Play feature graphic then uses the cut-out `room-dark.png`:
-
-```bash
 /tmp/screenshots-venv/bin/python compose_ios.py /tmp/screenshots/raw/ios ~/Desktop/Koala-AppStore dark
 /tmp/screenshots-venv/bin/python compose_android.py /tmp/screenshots/raw/android ~/Desktop/Koala-PlayStore dark
-/tmp/screenshots-venv/bin/python compose_android.py /tmp/screenshots/raw/android ~/Desktop/Koala-PlayStore
 ```
+
+The Play feature graphic needs the cut-out `src/assets/illustrations/room-dark.png`,
+which was removed from the app, so restore it from git history before running
+`compose_android.py`.
+
+The tab bar's Liquid Glass can come out grey on the first screen captured
+after launch, so `capture.sh` opens Analytics first. If the Chats capture
+still has a grey tab bar, capture again.
 
 Headlines and subtitles live in `slides.py`, used by both stores. To add or
 remove a screenshot, change `SLIDES` there and the `capture` calls at the
@@ -239,12 +259,16 @@ Keep these in mind when changing them:
 
 ## Gotchas
 
+- **The status bar clock follows the simulator's region.** With a European
+  region it shows `09.41`. Switch it to English (US) for the capture with
+  `xcrun simctl spawn booted defaults write -g AppleLocale en_US` and reboot
+  the simulator, then set it back.
 - **Capture Home before Chats.** Opening Chats marks the chats as seen and
   clears the badge on Home.
 - **"Last online" only shows for 7 seconds** after a chat opens, then the
   header switches to the username. `capture.sh` waits 4 seconds for the chat.
-- **Android shows a "no screen lock" shield** next to the clock that demo
-  mode can't hide. `compose_android.py` paints over it.
+- **Android shows a settings gear and a "no screen lock" shield** next to the
+  clock that demo mode can't hide. `compose_android.py` paints over them.
 - **The Dynamic Island and punch-hole camera** aren't in the raw captures, the
   compose scripts draw them on the frame.
 - **The iOS Share screen opens as a sheet**, so its capture shows the dimmed

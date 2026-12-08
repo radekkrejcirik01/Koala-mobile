@@ -3,6 +3,7 @@
 # Android emulator. Requires MOCK_DATA on and ScreenshotDriver.ts installed.
 #
 # Usage: capture.sh <ios|android|both> <raw_dir>
+# Set THEME=light or THEME=dark to switch the app's theme first.
 # iOS captures land in <raw_dir>/ios, Android in <raw_dir>/android.
 set -e
 
@@ -61,7 +62,7 @@ sleep "${LOAD_WAIT:-20}"
 capture() {
   local params=$3
   [ -n "$params" ] || params='{}'
-  echo "{\"key\":\"$(date +%s)$1\",\"screen\":\"$2\",\"params\":$params}" >"$SERVER_DIR/command"
+  echo "{\"key\":\"$(date +%s)$1\",\"screen\":\"$2\",\"theme\":\"${THEME:-}\",\"params\":$params}" >"$SERVER_DIR/command"
   sleep "${4:-6}"
   if ios; then xcrun simctl io booted screenshot "$RAW/ios/$1.png" >/dev/null 2>&1; fi
   if android; then "$ADB" exec-out screencap -p >"$RAW/android/$1.png"; fi
@@ -72,10 +73,12 @@ capture() {
 CLARA='{"id":9,"name":"Clara","username":"clara","profilePhoto":"https://randomuser.me/api/portraits/women/30.jpg","openSupport":true}'
 SOFIA='{"id":3,"name":"Sofia","username":"sofia","profilePhoto":"https://randomuser.me/api/portraits/women/27.jpg"}'
 
-# Home first, opening a chat clears its unread dot
-capture 1_home HomeScreen
+# Analytics before Home, the tab bar glass comes out grey on the first screen
+# after launch
+capture 5_stats AnalyticsScreen '{}' 7
+# Home before the chats, opening a chat clears its unread dot
+capture 1_home HomeScreen '{}' 8
 capture 2_share ShareStack
 # "Last online" only shows for 7 seconds after the chat opens
 capture 3_chat ChatScreen "$SOFIA" 4
 capture 3_support ChatScreen "$CLARA"
-capture 5_stats AnalyticsScreen '{}' 7
