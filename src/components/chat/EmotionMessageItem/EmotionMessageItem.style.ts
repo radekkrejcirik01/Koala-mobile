@@ -29,6 +29,12 @@ export const useEmotionMessageItemStyle = createStyles((colors, isDark) => ({
     // A plain pill on dark, the ring would show as a halo
     backgroundColor: isDark ? colors.bubble : colors.surface_200
   },
+  // The ring's room as a margin, the fill only under the pill
+  badgeOuterRingless: {
+    padding: 0,
+    margin: 3,
+    borderRadius: 21
+  },
   // Plain white without the ring, a touch smaller than the beige pill
   badgeOuterWhite: {
     backgroundColor: COLORS.TRANSPARENT

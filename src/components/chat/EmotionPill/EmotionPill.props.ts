@@ -11,6 +11,9 @@ export interface EmotionPillProps {
   white?: boolean;
   // The ring around the pill, matching the chat theme's background
   ringColor?: string;
+  // Lifted over the dimmed chat, the ring would show as a border. Its room
+  // stays, so the pill keeps its size and place
+  ringless?: boolean;
   // Narrows wrapped text to its longest line
   textWidth?: number;
   onTextLayout?: (event: NativeSyntheticEvent<TextLayoutEventData>) => void;

@@ -1,6 +1,6 @@
 import { createStyles } from '@utils/general/createStyles';
 
-export const usePeriodSelectorStyle = createStyles((colors) => ({
+export const usePeriodSelectorStyle = createStyles((colors, isDark) => ({
   container: {
     marginHorizontal: 20
   },
@@ -8,7 +8,9 @@ export const usePeriodSelectorStyle = createStyles((colors) => ({
     padding: 3,
     borderRadius: 12,
     flexDirection: 'row',
-    backgroundColor: colors.surface_200
+    // On dark the same as the Profile cards, the see-through fill would take
+    // on the background's tint
+    backgroundColor: isDark ? colors.surface : colors.surface_200
   },
   segment: {
     flex: 1,
@@ -16,8 +18,9 @@ export const usePeriodSelectorStyle = createStyles((colors) => ({
     borderRadius: 10,
     alignItems: 'center'
   },
+  // On dark the card is the track's color, the bubble stands out from it
   segmentActive: {
-    backgroundColor: colors.card,
+    backgroundColor: isDark ? colors.bubble : colors.card,
     elevation: 2,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 1 },

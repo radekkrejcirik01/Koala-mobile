@@ -46,23 +46,23 @@ const LIGHT_COLORS: ThemeColors = {
   error: '#B00020'
 };
 
-// A blue violet grey background like the splash screen, with lighter blue
-// violet greys for cards and text
+// An espresso black background like the splash screen, with neutral greys
+// for cards and text so only the background is warm
 const DARK_COLORS: ThemeColors = {
   // White links, checkmarks and outlines on dark
   accent: COLORS.WHITE,
-  background: '#2f2f46',
-  surface: '#3b3b54',
+  background: '#16120f',
+  surface: '#1e1e1e',
   surface_200: '#ffffff1a',
   surface_300: '#ffffff33',
-  card: '#3b3b54',
-  bubble: '#474762',
-  quote: '#3b3b54',
+  card: '#1e1e1e',
+  bubble: '#292929',
+  quote: '#1e1e1e',
   text: COLORS.WHITE,
-  textSecondary: '#d0d0e1',
-  textTertiary: '#acacc3',
-  placeholder: '#8787a1',
-  border: '#5a5a77',
+  textSecondary: '#b8b8b8',
+  textTertiary: '#8f8f8f',
+  placeholder: '#666666',
+  border: '#383838',
   error: '#cf6679'
 };
 

@@ -10,6 +10,7 @@ export const EmotionPill = ({
   text,
   white,
   ringColor,
+  ringless,
   textWidth,
   onTextLayout,
   onTextSize
@@ -21,6 +22,7 @@ export const EmotionPill = ({
       style={[
         EmotionMessageItemStyle.badgeOuter,
         !!ringColor && { backgroundColor: ringColor },
+        ringless && EmotionMessageItemStyle.badgeOuterRingless,
         white && EmotionMessageItemStyle.badgeOuterWhite
       ]}
     >

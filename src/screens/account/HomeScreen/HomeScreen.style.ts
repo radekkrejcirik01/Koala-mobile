@@ -19,30 +19,14 @@ export const useHomeScreenStyle = createStyles((colors) => ({
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: colors.border
   },
-  // Lined up with the header's add friend button
-  analyticsButton: {
-    position: 'absolute',
-    left: 30
-  },
-  // Floats over the bottom of the list, lined up with the header's
-  // profile photo
+  // Floats over the bottom of the list, placed in HomeScreen
   buttonsRow: {
     position: 'absolute',
-    right: 30,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 20
   },
-  // Lined up with the chat photos
-  sectionTitle: {
-    marginLeft: 10,
-    marginBottom: 4,
-    color: colors.text,
-    fontSize: 18,
-    fontWeight: 'bold'
-  },
   listContainer: {
-    paddingTop: 0,
-    paddingBottom: 190
+    paddingTop: 0
   }
 }));

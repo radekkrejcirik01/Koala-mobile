@@ -6,20 +6,16 @@ import {
   NoHeader
 } from '@navigation/RootNavigator/RootStackNavigator.options';
 import { AccountStackNavigatorEnum } from '@navigation/StackNavigators/account/AccountStackNavigator.enum';
-import { HomeScreen } from '@screens/account/HomeScreen/HomeScreen';
 import { ChatScreen } from '@screens/account/ChatScreen/ChatScreen';
-import { ProfileScreen } from '@screens/account/ProfileScreen/ProfileScreen';
 import { AccountScreen } from '@screens/account/AccountScreen/AccountScreen';
 import { ChangePasswordScreen } from '@screens/account/ChangePasswordScreen/ChangePasswordScreen';
 import { FeedbackScreen } from '@screens/account/FeedbackScreen/FeedbackScreen';
-import { FriendsScreen } from '@screens/account/FriendsScreen/FriendsScreen';
 import { SupportScreen } from '@screens/account/SupportScreen/SupportScreen';
 import { DeleteAccountScreen } from '@screens/account/DeleteAccountScreen/DeleteAccountScreen';
 import { EditNameScreen } from '@screens/account/EditNameScreen/EditNameScreen';
 import { EmailScreen } from '@screens/account/EmailScreen/EmailScreen';
 import { VerifyEmailScreen } from '@screens/account/VerifyEmailScreen/VerifyEmailScreen';
 import { ThemeScreen } from '@screens/account/ThemeScreen/ThemeScreen';
-import { AnalyticsScreen } from '@screens/account/AnalyticsScreen/AnalyticsScreen';
 import { SharedEmotionScreen } from '@screens/account/SharedEmotionScreen/SharedEmotionScreen';
 import { ChatSettingsScreen } from '@screens/account/ChatSettingsScreen/ChatSettingsScreen';
 import { ChatNicknameScreen } from '@screens/account/ChatNicknameScreen/ChatNicknameScreen';
@@ -27,14 +23,16 @@ import { ChatThemeScreen } from '@screens/account/ChatThemeScreen/ChatThemeScree
 import { ChatSearchScreen } from '@screens/account/ChatSearchScreen/ChatSearchScreen';
 import { ChatEmotionsScreen } from '@screens/account/ChatEmotionsScreen/ChatEmotionsScreen';
 import { ChatMoodScreen } from '@screens/account/ChatMoodScreen/ChatMoodScreen';
+import { FriendsScreen } from '@screens/account/FriendsScreen/FriendsScreen';
 import { ShareStackNavigator } from '@navigation/StackNavigators/share/ShareStackNavigator';
+import { MainTabNavigator } from '@navigation/TabNavigators/MainTabNavigator';
 
 const Account = createNativeStackNavigator<ParamListBase>();
 
 export const AccountStackNavigator = (): React.JSX.Element => (
   <Account.Navigator
     id="accountStack"
-    initialRouteName={AccountStackNavigatorEnum.HomeScreen}
+    initialRouteName={AccountStackNavigatorEnum.MainTabs}
     screenOptions={NavigatorScreenOptions}
   >
     <Account.Screen
@@ -73,8 +71,8 @@ export const AccountStackNavigator = (): React.JSX.Element => (
       options={NoHeader}
     />
     <Account.Screen
-      name={AccountStackNavigatorEnum.HomeScreen}
-      component={HomeScreen}
+      name={AccountStackNavigatorEnum.MainTabs}
+      component={MainTabNavigator}
       options={NoHeader}
     />
     <Account.Screen
@@ -86,22 +84,12 @@ export const AccountStackNavigator = (): React.JSX.Element => (
       }}
     />
     <Account.Screen
-      name={AccountStackNavigatorEnum.AnalyticsScreen}
-      component={AnalyticsScreen}
-      options={NoHeader}
-    />
-    <Account.Screen
       name={AccountStackNavigatorEnum.SharedEmotionScreen}
       component={SharedEmotionScreen as unknown as React.ComponentType}
       options={{
         ...NoHeader,
         presentation: 'modal'
       }}
-    />
-    <Account.Screen
-      name={AccountStackNavigatorEnum.ProfileScreen}
-      component={ProfileScreen}
-      options={NoHeader}
     />
     <Account.Screen
       name={AccountStackNavigatorEnum.ChangePasswordScreen}

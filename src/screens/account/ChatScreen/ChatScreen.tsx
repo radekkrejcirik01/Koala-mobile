@@ -85,6 +85,7 @@ export const ChatScreen = ({ route }: ChatScreenProps): React.JSX.Element => {
   const { theme, isDark } = useTheme();
   const { id: friendId, jump } = route.params;
   const [headerHeight, setHeaderHeight] = useState<number>(0);
+  const [inputHeight, setInputHeight] = useState<number>(0);
 
   const { id: userId } = useSelector((state: ReducerProps) => state.user.user);
   const typing = useSelector((state: ReducerProps) =>
@@ -93,14 +94,14 @@ export const ChatScreen = ({ route }: ChatScreenProps): React.JSX.Element => {
 
   const { top, bottom } = useSafeAreaInsets();
 
-  // Follows the keyboard frame by frame, height is negative while it is open
+  // Follows the keyboard frame by frame, height is negative while it is open.
+  // The input sits the safe area up, the messages scroll down to the screen's
+  // edge under it, so only the keyboard's part lifts the chat
   const { height: keyboardHeight } = useReanimatedKeyboardAnimation();
   const chatViewStyle = useAnimatedStyle(
     () => ({
-      paddingBottom: Math.max(
-        bottom,
-        -keyboardHeight.value + KEYBOARD_INPUT_GAP
-      )
+      paddingBottom:
+        Math.max(bottom, -keyboardHeight.value + KEYBOARD_INPUT_GAP) - bottom
     }),
     [bottom]
   );
@@ -195,7 +196,8 @@ export const ChatScreen = ({ route }: ChatScreenProps): React.JSX.Element => {
 
   const scrollToEnd = () => {
     setTimeout(() => {
-      listRef?.current?.scrollToIndex({ index: 0 });
+      // The list's very end, by index it would skip the room under the input
+      listRef?.current?.scrollToOffset({ offset: 0 });
     }, 50);
   };
 
@@ -719,34 +721,46 @@ export const ChatScreen = ({ route }: ChatScreenProps): React.JSX.Element => {
             name={name}
             profilePhoto={friend.profilePhoto}
             topInset={headerHeight}
+            bottomInset={inputHeight + bottom}
           />
           {!atLatest && (
             <TouchableOpacity
               activeOpacity={0.8}
               onPress={jumpToLatest}
               accessibilityLabel="Jump to latest"
-              style={ChatScreenStyle.latestButton}
+              style={[
+                ChatScreenStyle.latestButton,
+                { bottom: inputHeight + bottom + 10 }
+              ]}
             >
               <Text style={ChatScreenStyle.latestText}>↓</Text>
             </TouchableOpacity>
           )}
+          {/* Over the bottom of the list, the messages slide under its blur */}
+          <View
+            pointerEvents="box-none"
+            style={[ChatScreenStyle.input, { bottom }]}
+          >
+            <ChatInput
+              message={message}
+              onChangeText={onChangeText}
+              onPressSend={onPressSend}
+              inputRef={inputRef}
+              onFocus={scrollToEnd}
+              sendButtonColor={chatTheme.bubble}
+              reply={
+                replyTo && {
+                  name: replyTo.senderId === userId ? 'yourself' : name,
+                  text: getReplyText(toReply(replyTo))
+                }
+              }
+              onCancelReply={() => setReplyTo(undefined)}
+              onLayout={(event) =>
+                setInputHeight(event.nativeEvent.layout.height)
+              }
+            />
+          </View>
         </View>
-        <ChatInput
-          message={message}
-          onChangeText={onChangeText}
-          onPressSend={onPressSend}
-          inputRef={inputRef}
-          onFocus={scrollToEnd}
-          backgroundColor={chatBackground}
-          sendButtonColor={chatTheme.bubble}
-          reply={
-            replyTo && {
-              name: replyTo.senderId === userId ? 'yourself' : name,
-              text: getReplyText(toReply(replyTo))
-            }
-          }
-          onCancelReply={() => setReplyTo(undefined)}
-        />
       </Animated.View>
       {/* A frosted bar the messages slide under, tinted with the background.
           The progressive view fully blurred with no fade, the regular one

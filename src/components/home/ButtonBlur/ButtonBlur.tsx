@@ -11,12 +11,14 @@ const RINGS = 4;
 
 export const ButtonBlur = ({
   size,
+  width = size,
   radius,
   spread,
   style
 }: ButtonBlurProps): JSX.Element | null => {
   const { theme } = useTheme();
   const outer = size + spread * 2;
+  const outerWidth = width + spread * 2;
 
   if (Platform.OS !== 'ios') {
     return null;
@@ -25,7 +27,10 @@ export const ButtonBlur = ({
   return (
     <View
       pointerEvents="none"
-      style={[{ position: 'absolute', width: outer, height: outer }, style]}
+      style={[
+        { position: 'absolute', width: outerWidth, height: outer },
+        style
+      ]}
     >
       {Array.from({ length: RINGS }, (_, index) => {
         const ring = spread * (1 - index / RINGS);
@@ -41,7 +46,7 @@ export const ButtonBlur = ({
               position: 'absolute',
               top: inset,
               left: inset,
-              width: size + ring * 2,
+              width: width + ring * 2,
               height: size + ring * 2,
               borderRadius: radius + ring,
               overflow: 'hidden'

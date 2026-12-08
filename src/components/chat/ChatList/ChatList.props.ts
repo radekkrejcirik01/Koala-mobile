@@ -33,4 +33,6 @@ export interface ChatListProps {
   profilePhoto?: string;
   // Height of a header floating over the top of the list
   topInset?: number;
+  // The input floating over the bottom of the list
+  bottomInset?: number;
 }

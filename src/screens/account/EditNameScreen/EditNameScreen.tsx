@@ -63,11 +63,7 @@ export const EditNameScreen = (): JSX.Element => {
         contentContainerStyle={{ paddingBottom: bottom + 30 }}
       >
         <View style={EditNameScreenStyle.photoView}>
-          <ProfilePhoto
-            name={name}
-            photo={profilePhoto}
-            size={80}
-          />
+          <ProfilePhoto name={name} photo={profilePhoto} size={80} />
         </View>
         <ProfileSection
           title="Name"

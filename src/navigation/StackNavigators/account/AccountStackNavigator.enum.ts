@@ -7,6 +7,8 @@ export enum AccountStackNavigatorEnum {
   FeedbackScreen = 'FeedbackScreen',
   FriendsScreen = 'FriendsScreen',
   HomeScreen = 'HomeScreen',
+  // The tabs: Home (Chats), Analytics and Profile
+  MainTabs = 'MainTabs',
   ShareScreen = 'ShareScreen',
   ShareStack = 'ShareStack',
   ShareSendScreen = 'ShareSendScreen',

@@ -2,27 +2,24 @@ import COLORS from '@constants/COLORS';
 import { createStyles } from '@utils/general/createStyles';
 
 export const useChatInputStyle = createStyles((colors) => ({
-  inputContainer: {
-    marginHorizontal: 5,
-    paddingBottom: 7,
-    flexDirection: 'row'
+  // Lined up with the list's edges, so the pill and the bubbles share them
+  // while scrolling under it
+  inputGlass: {
+    marginLeft: 14,
+    marginRight: 8,
+    marginBottom: 7,
+    borderRadius: 22,
+    overflow: 'hidden'
   },
   inputView: {
-    flex: 1,
     // The smallest comfortable tap height, close to a one line message
     minHeight: 44,
-    // With the container's margin, lined up with the bubbles of the list
-    marginLeft: 5,
-    marginRight: 1,
     paddingVertical: 6,
     paddingLeft: 16,
     // Keeps the send button 21 from the screen edge
-    paddingRight: 15,
-    // Rounded like the message bubbles
-    borderRadius: 22,
+    paddingRight: 13,
     flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: colors.bubble
+    alignItems: 'center'
   },
   input: {
     color: colors.text,
@@ -39,14 +36,18 @@ export const useChatInputStyle = createStyles((colors) => ({
     // Same as the own message bubbles
     backgroundColor: COLORS.PURPLE
   },
-  // Lined up with the input pill, the send button's side keeps the cancel
+  // A glass card above the input pill, with the same edges
   replyContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginLeft: 10,
-    marginRight: 22,
-    paddingTop: 8,
-    paddingBottom: 10
+    marginLeft: 14,
+    marginRight: 8,
+    marginBottom: 6,
+    paddingVertical: 8,
+    paddingLeft: 12,
+    paddingRight: 14,
+    borderRadius: 18,
+    overflow: 'hidden'
   },
   replyView: {
     flex: 1,

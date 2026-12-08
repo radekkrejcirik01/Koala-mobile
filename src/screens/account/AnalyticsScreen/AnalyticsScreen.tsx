@@ -1,4 +1,5 @@
-import React, { JSX, useCallback, useMemo, useState } from 'react';
+import React, { JSX, useCallback, useMemo, useRef, useState } from 'react';
+import { useFocusEffect } from '@react-navigation/native';
 import { FlatList, Pressable, RefreshControl, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '@hooks/useTheme';
@@ -13,7 +14,7 @@ import {
   getSharedEmotionsInBucket,
   getSharedEmotionsTitle
 } from '@functions/getSharedEmotionsStats';
-import { ScreenHeader } from '@components/general/ScreenHeader/ScreenHeader';
+import { useTabBarSpace } from '@hooks/useTabBarSpace';
 import { Loader } from '@components/general/Loader/Loader';
 import { PeriodSelector } from '@components/emotions/PeriodSelector/PeriodSelector';
 import { EmotionsChart } from '@components/emotions/EmotionsChart/EmotionsChart';
@@ -30,7 +31,8 @@ const TOTAL_LABELS: Record<SharedEmotionsPeriod, string> = {
 
 export const AnalyticsScreen = (): JSX.Element => {
   const AnalyticsScreenStyle = useAnalyticsScreenStyle();
-  const { top, bottom } = useSafeAreaInsets();
+  const { top } = useSafeAreaInsets();
+  const tabBarSpace = useTabBarSpace();
   const { colors } = useTheme().theme;
   const { navigateTo } = useNavigation();
 
@@ -46,6 +48,21 @@ export const AnalyticsScreen = (): JSX.Element => {
   const { data, range, loading, loadEmotions } = useSharedEmotions(
     period,
     offset
+  );
+
+  // A tab stays mounted, so the shown range loads again each time it opens.
+  // The first focus is skipped, the hook loads on mount. Through a ref, so
+  // changing the period doesn't count as a focus
+  const loadEmotionsRef = useRef(loadEmotions);
+  loadEmotionsRef.current = loadEmotions;
+  const focused = useRef<boolean>(false);
+  useFocusEffect(
+    useCallback(() => {
+      if (focused.current) {
+        loadEmotionsRef.current();
+      }
+      focused.current = true;
+    }, [])
   );
 
   // While the next range loads, the previous one stays visible (dimmed)
@@ -168,8 +185,7 @@ export const AnalyticsScreen = (): JSX.Element => {
   );
 
   return (
-    <View style={[AnalyticsScreenStyle.container, { paddingTop: top }]}>
-      <ScreenHeader title="Mood tracker" />
+    <View style={[AnalyticsScreenStyle.container, { paddingTop: top + 10 }]}>
       <FlatList
         data={filteredEmotions}
         extraData={loading}
@@ -188,7 +204,7 @@ export const AnalyticsScreen = (): JSX.Element => {
         }
         contentContainerStyle={[
           AnalyticsScreenStyle.contentContainer,
-          { paddingBottom: bottom + 30 }
+          { paddingBottom: 30 + tabBarSpace }
         ]}
       />
       {!data && <Loader />}

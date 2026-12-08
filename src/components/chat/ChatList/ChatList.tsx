@@ -64,7 +64,8 @@ export const ChatList = ({
   onLoadNewer,
   name,
   profilePhoto,
-  topInset = 0
+  topInset = 0,
+  bottomInset = 0
 }: ChatListProps): React.JSX.Element => {
   const ChatListStyle = useChatListStyle();
   const { id } = useSelector((state: ReducerProps) => state.user.user);
@@ -262,6 +263,7 @@ export const ChatList = ({
             emotion={value.emotion}
             text={layout.text ?? getEmotionText(value.message, outbound, name)}
             ringColor={backgroundColor}
+            ringless
           />
         </View>
       ),
@@ -489,11 +491,15 @@ export const ChatList = ({
             showsVerticalScrollIndicator={false}
             contentContainerStyle={ChatListStyle.scrollViewContainer}
             renderItem={renderItem}
-            // The list is inverted, its header is under the last message
+            // The list is inverted, its header is under the last message.
+            // The room under it scrolls clear of the floating input
             ListHeaderComponent={
-              typing ? (
-                <TypingIndicator name={name} profilePhoto={profilePhoto} />
-              ) : null
+              <>
+                {typing && (
+                  <TypingIndicator name={name} profilePhoto={profilePhoto} />
+                )}
+                <View style={{ height: bottomInset }} />
+              </>
             }
             // And its footer above the oldest one, so it scrolls clear of
             // the floating header

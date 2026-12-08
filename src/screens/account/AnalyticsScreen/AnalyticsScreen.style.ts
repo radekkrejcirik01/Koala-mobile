@@ -1,6 +1,6 @@
 import { createStyles } from '@utils/general/createStyles';
 
-export const useAnalyticsScreenStyle = createStyles((colors) => ({
+export const useAnalyticsScreenStyle = createStyles((colors, isDark) => ({
   container: {
     flex: 1
   },
@@ -13,7 +13,9 @@ export const useAnalyticsScreenStyle = createStyles((colors) => ({
     marginHorizontal: 20,
     padding: 16,
     borderRadius: 18,
-    backgroundColor: colors.surface_200
+    // On dark the same as the Profile cards, the see-through fill would take
+    // on the background's tint
+    backgroundColor: isDark ? colors.surface : colors.surface_200
   },
   totalText: {
     color: colors.text,

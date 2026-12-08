@@ -1,5 +1,14 @@
-import React from 'react';
-import { Text, TextInput, TouchableOpacity, View } from 'react-native';
+import React, { ReactNode } from 'react';
+import {
+  Platform,
+  Text,
+  TextInput,
+  StyleProp,
+  TouchableOpacity,
+  View,
+  ViewStyle
+} from 'react-native';
+import { LiquidGlassView } from '@sbaiahmed1/react-native-blur';
 import { useTheme } from '@hooks/useTheme';
 import { Icon } from '@components/general/Icon/Icon';
 import { IconEnum } from '@components/general/Icon/Icon.enum';
@@ -7,31 +16,50 @@ import { useChatInputStyle } from '@components/chat/ChatInput/ChatInput.style';
 import { ChatInputProps } from '@components/chat/ChatInput/ChatInput.props';
 import COLORS from '@constants/COLORS';
 
+// Liquid Glass like the tab bar, the messages show through as they scroll
+// under. Android's blur adds a grey tint, so it gets a solid pill
+const Glass = ({
+  style,
+  children
+}: {
+  style: StyleProp<ViewStyle>;
+  children: ReactNode;
+}): React.JSX.Element => {
+  const { colors } = useTheme().theme;
+
+  return Platform.OS === 'ios' ? (
+    <LiquidGlassView
+      glassType="regular"
+      isInteractive={false}
+      reducedTransparencyFallbackColor={colors.bubble}
+      style={style}
+    >
+      {children}
+    </LiquidGlassView>
+  ) : (
+    <View style={[style, { backgroundColor: colors.bubble }]}>{children}</View>
+  );
+};
+
 export const ChatInput = ({
   message,
   onChangeText,
   onPressSend,
   inputRef,
   onFocus,
-  backgroundColor,
   sendButtonColor,
   reply,
-  onCancelReply
+  onCancelReply,
+  onLayout
 }: ChatInputProps): React.JSX.Element => {
   const ChatInputStyle = useChatInputStyle();
   const theme = useTheme();
 
+  // No bar behind, only the pills float over the messages
   return (
-    <>
+    <View onLayout={onLayout} pointerEvents="box-none">
       {!!reply && (
-        <View
-          style={[
-            ChatInputStyle.replyContainer,
-            {
-              backgroundColor: backgroundColor ?? theme.theme.colors.background
-            }
-          ]}
-        >
+        <Glass style={ChatInputStyle.replyContainer}>
           <View
             style={[
               ChatInputStyle.replyView,
@@ -59,14 +87,9 @@ export const ChatInput = ({
           >
             <Text style={ChatInputStyle.replyCancelText}>✕</Text>
           </TouchableOpacity>
-        </View>
+        </Glass>
       )}
-      <View
-        style={[
-          ChatInputStyle.inputContainer,
-          { backgroundColor: backgroundColor ?? theme.theme.colors.background }
-        ]}
-      >
+      <Glass style={ChatInputStyle.inputGlass}>
         <TouchableOpacity
           activeOpacity={1}
           hitSlop={20}
@@ -79,7 +102,9 @@ export const ChatInput = ({
             multiline
             onFocus={onFocus}
             placeholder="Message..."
-            placeholderTextColor={theme.theme.colors.placeholder}
+            // The glass shows the chat theme's color through, the usual
+            // placeholder grey gets lost on it
+            placeholderTextColor={theme.theme.colors.textSecondary}
             value={message}
             onChangeText={onChangeText}
             // The chat theme's color, like the send button
@@ -103,7 +128,7 @@ export const ChatInput = ({
             />
           </TouchableOpacity>
         </TouchableOpacity>
-      </View>
-    </>
+      </Glass>
+    </View>
   );
 };

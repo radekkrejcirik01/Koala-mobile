@@ -1,7 +1,6 @@
 export default {
   RED: 'red',
   WHITE: '#ffffff',
-  WHITE_100: 'whitesmoke',
   WHITE_200: '#00000010',
   WHITE_300: '#00000030',
   GRAY_200: '#8c8c8c',
@@ -18,9 +17,7 @@ export default {
   PASTEL_YELLOW: '#f2cc8f',
   NOTIFICATION_DOT: '#ED4956',
   GREEN: '#e7f4c6',
-  BLUE: '#c0dbee',
   BEIGE: '#fbefd7',
-  BEIGE_100: '#fef9ee',
   BEIGE_200: '#ebe0ca',
   EMOTION_SUPER_GOOD: '#6fcf97',
   EMOTION_GOOD: '#7cc4fa',

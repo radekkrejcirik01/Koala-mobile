@@ -24,7 +24,7 @@ import { setProfilePhotoAction } from '@store/UserReducer';
 import { ProfilePhotoPostInterface } from '@interfaces/post/Post.interface';
 import { ResponseProfilePhotoPostInterface } from '@interfaces/response/Response.interface';
 import { ImagePickerOptions } from '@screens/account/ProfileScreen/ProfileScreen.options';
-import { ScreenHeader } from '@components/general/ScreenHeader/ScreenHeader';
+import { useTabBarSpace } from '@hooks/useTabBarSpace';
 import COLORS from '@constants/COLORS';
 import { version } from '../../../../package.json';
 
@@ -36,7 +36,8 @@ export const ProfileScreen = (): React.JSX.Element => {
 
   const dispatch = useDispatch();
   const theme = useTheme();
-  const { top, bottom } = useSafeAreaInsets();
+  const { top } = useSafeAreaInsets();
+  const tabBarSpace = useTabBarSpace();
   const { navigateTo } = useNavigation(RootStackNavigatorEnum.AccountStack);
 
   const copyUsername = useCallback(() => {
@@ -67,12 +68,11 @@ export const ProfileScreen = (): React.JSX.Element => {
   }, [dispatch]);
 
   return (
-    <View style={[ProfileScreenStyle.screen, { paddingTop: top }]}>
-      <ScreenHeader title="Profile" />
+    <View style={[ProfileScreenStyle.screen, { paddingTop: top + 40 }]}>
       <ScrollView
         contentContainerStyle={[
           ProfileScreenStyle.contentContainerStyle,
-          { paddingBottom: bottom || 10 }
+          { paddingBottom: tabBarSpace + 10 }
         ]}
       >
         <View>

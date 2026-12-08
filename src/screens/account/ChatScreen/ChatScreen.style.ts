@@ -23,11 +23,16 @@ export const useChatScreenStyle = createStyles((colors) => ({
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: colors.border
   },
+  input: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: 0
+  },
   // Opened at an older message, goes back to the newest ones
   latestButton: {
     position: 'absolute',
     right: 10,
-    bottom: 10,
     width: 40,
     height: 40,
     borderRadius: 20,
