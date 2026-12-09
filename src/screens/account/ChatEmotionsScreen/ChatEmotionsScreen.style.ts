@@ -1,6 +1,6 @@
 import { createStyles } from '@utils/general/createStyles';
 
-export const useChatEmotionsScreenStyle = createStyles((colors) => ({
+export const useChatEmotionsScreenStyle = createStyles((colors, isDark) => ({
   container: {
     flex: 1
   },
@@ -10,7 +10,8 @@ export const useChatEmotionsScreenStyle = createStyles((colors) => ({
     padding: 3,
     borderRadius: 12,
     flexDirection: 'row',
-    backgroundColor: colors.surface_200
+    // Same as the Analytics period selector
+    backgroundColor: isDark ? colors.surface : colors.surface_200
   },
   segment: {
     flex: 1,
@@ -19,7 +20,7 @@ export const useChatEmotionsScreenStyle = createStyles((colors) => ({
     alignItems: 'center'
   },
   segmentActive: {
-    backgroundColor: colors.card,
+    backgroundColor: isDark ? colors.bubble : colors.card,
     elevation: 2,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 1 },

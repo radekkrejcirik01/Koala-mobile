@@ -34,7 +34,8 @@ export const ChatSettingsScreen = ({
   const ChatSettingsScreenStyle = useChatSettingsScreenStyle();
   const { friend } = route.params;
 
-  const { colors } = useTheme().theme;
+  const { theme, isDark } = useTheme();
+  const { colors } = theme;
   const { top, bottom } = useSafeAreaInsets();
 
   const [settings, setSettings] = useState<ChatSettingsInterface>({});
@@ -142,7 +143,11 @@ export const ChatSettingsScreen = ({
                 <View
                   style={[
                     ChatSettingsScreenStyle.actionIconView,
-                    { backgroundColor: colors.surface }
+                    {
+                      backgroundColor: isDark
+                        ? colors.surface
+                        : colors.surface_200
+                    }
                   ]}
                 >
                   <Text style={ChatSettingsScreenStyle.actionIconText}>

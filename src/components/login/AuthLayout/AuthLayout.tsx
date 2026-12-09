@@ -72,6 +72,7 @@ export const AuthLayout = ({
         )}
       </View>
       <ScrollView
+        showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
         onScrollBeginDrag={Keyboard.dismiss}
         contentContainerStyle={AuthLayoutStyle.content}

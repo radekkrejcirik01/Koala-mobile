@@ -1,7 +1,7 @@
 import COLORS from '@constants/COLORS';
 import { createStyles } from '@utils/general/createStyles';
 
-export const useChatMoodScreenStyle = createStyles((colors) => ({
+export const useChatMoodScreenStyle = createStyles((colors, isDark) => ({
   container: {
     flex: 1
   },
@@ -20,7 +20,8 @@ export const useChatMoodScreenStyle = createStyles((colors) => ({
     marginHorizontal: 20,
     padding: 12,
     borderRadius: 18,
-    backgroundColor: colors.surface_200
+    // Same as the Analytics cards
+    backgroundColor: isDark ? colors.surface : colors.surface_200
   },
   weekRow: {
     flexDirection: 'row'

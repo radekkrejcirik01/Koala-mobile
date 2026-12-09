@@ -46,6 +46,7 @@ export const FeedbackScreen = (): JSX.Element => {
     <View style={[FeedbackScreenStyle.container, { paddingTop: top }]}>
       <ScreenHeader title="Feedback" />
       <KeyboardAwareScrollView
+        showsVerticalScrollIndicator={false}
         bottomOffset={20}
         keyboardShouldPersistTaps="handled"
         onScrollBeginDrag={Keyboard.dismiss}

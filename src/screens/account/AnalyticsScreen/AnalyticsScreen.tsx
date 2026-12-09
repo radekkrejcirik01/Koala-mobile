@@ -187,6 +187,7 @@ export const AnalyticsScreen = (): JSX.Element => {
   return (
     <View style={[AnalyticsScreenStyle.container, { paddingTop: top + 10 }]}>
       <FlatList
+        showsVerticalScrollIndicator={false}
         data={filteredEmotions}
         extraData={loading}
         keyExtractor={(item: SharedEmotionInterface) => String(item.id)}

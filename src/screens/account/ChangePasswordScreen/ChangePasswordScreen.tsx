@@ -89,6 +89,7 @@ export const ChangePasswordScreen = (): JSX.Element => {
     <View style={[ChangePasswordScreenStyle.container, { paddingTop: top }]}>
       <ScreenHeader title="Change password" />
       <KeyboardAwareScrollView
+        showsVerticalScrollIndicator={false}
         bottomOffset={20}
         keyboardShouldPersistTaps="handled"
         onScrollBeginDrag={Keyboard.dismiss}

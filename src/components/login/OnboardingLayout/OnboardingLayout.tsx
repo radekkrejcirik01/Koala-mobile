@@ -52,7 +52,10 @@ export const OnboardingLayout = ({
           )}
         </View>
       </View>
-      <ScrollView contentContainerStyle={OnboardingLayoutStyle.content}>
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={OnboardingLayoutStyle.content}
+      >
         <Animated.View entering={FadeInDown.duration(400)}>
           <EmotionIcon size={72} />
           <Text style={OnboardingLayoutStyle.title}>{title}</Text>

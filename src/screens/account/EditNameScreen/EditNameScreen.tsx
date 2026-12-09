@@ -57,6 +57,7 @@ export const EditNameScreen = (): JSX.Element => {
     <View style={[EditNameScreenStyle.container, { paddingTop: top }]}>
       <ScreenHeader title="Edit name" />
       <KeyboardAwareScrollView
+        showsVerticalScrollIndicator={false}
         bottomOffset={20}
         keyboardShouldPersistTaps="handled"
         onScrollBeginDrag={Keyboard.dismiss}

@@ -62,7 +62,7 @@ export const useShareScreenStyle = createStyles((colors, isDark) => ({
     fontSize: 16,
     lineHeight: 20,
     color: colors.text,
-    backgroundColor: colors.surface
+    backgroundColor: isDark ? colors.surface : colors.surface_200
   },
   nextButtonView: {
     flexDirection: 'row',

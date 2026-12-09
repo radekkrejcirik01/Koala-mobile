@@ -19,7 +19,12 @@ export const AuthInput = forwardRef<TextInput, AuthInputProps>(
         <View
           style={[
             AuthInputStyle.field,
-            { backgroundColor: theme.theme.colors.surface }
+            // Same as the Analytics cards
+            {
+              backgroundColor: theme.isDark
+                ? theme.theme.colors.surface
+                : theme.theme.colors.surface_200
+            }
           ]}
         >
           <TextInput

@@ -61,6 +61,7 @@ export const SupportScreen = (): JSX.Element => {
     <View style={[SupportScreenStyle.container, { paddingTop: top }]}>
       <ScreenHeader title="Support" />
       <KeyboardAwareScrollView
+        showsVerticalScrollIndicator={false}
         bottomOffset={20}
         keyboardShouldPersistTaps="handled"
         onScrollBeginDrag={Keyboard.dismiss}

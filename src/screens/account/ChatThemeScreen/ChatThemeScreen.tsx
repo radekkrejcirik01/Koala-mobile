@@ -100,7 +100,7 @@ export const ChatThemeScreen = ({
               style={[
                 ChatThemeScreenStyle.themeCard,
                 {
-                  backgroundColor: colors.surface,
+                  backgroundColor: isDark ? colors.surface : colors.surface_200,
                   borderColor: selected ? colors.accent : COLORS.TRANSPARENT
                 }
               ]}

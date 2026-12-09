@@ -26,7 +26,6 @@ import { ResponseProfilePhotoPostInterface } from '@interfaces/response/Response
 import { ImagePickerOptions } from '@screens/account/ProfileScreen/ProfileScreen.options';
 import { useTabBarSpace } from '@hooks/useTabBarSpace';
 import COLORS from '@constants/COLORS';
-import { version } from '../../../../package.json';
 
 export const ProfileScreen = (): React.JSX.Element => {
   const ProfileScreenStyle = useProfileScreenStyle();
@@ -70,6 +69,7 @@ export const ProfileScreen = (): React.JSX.Element => {
   return (
     <View style={[ProfileScreenStyle.screen, { paddingTop: top + 40 }]}>
       <ScrollView
+        showsVerticalScrollIndicator={false}
         contentContainerStyle={[
           ProfileScreenStyle.contentContainerStyle,
           { paddingBottom: tabBarSpace + 10 }
@@ -156,7 +156,6 @@ export const ProfileScreen = (): React.JSX.Element => {
             />
           </ProfileSection>
         </View>
-        <Text style={ProfileScreenStyle.footerText}>Koala {version}</Text>
       </ScrollView>
     </View>
   );

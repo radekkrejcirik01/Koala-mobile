@@ -58,7 +58,10 @@ export const AccountScreen = (): React.JSX.Element => {
       ]}
     >
       <ScreenHeader title="Account" />
-      <ScrollView contentContainerStyle={AccountScreenStyle.contentContainer}>
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={AccountScreenStyle.contentContainer}
+      >
         <View>
           <ProfileSection
             title="Personal"
@@ -98,7 +101,11 @@ export const AccountScreen = (): React.JSX.Element => {
             onPress={logout}
             style={[
               AccountScreenStyle.logoutButton,
-              { backgroundColor: theme.theme.colors.surface }
+              {
+                backgroundColor: theme.isDark
+                  ? theme.theme.colors.surface
+                  : theme.theme.colors.surface_200
+              }
             ]}
           >
             <Text style={AccountScreenStyle.logoutText}>Log out</Text>

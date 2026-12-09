@@ -99,6 +99,7 @@ export const PrivacyPolicyScreen = (): JSX.Element => {
     <View style={[PrivacyPolicyScreenStyle.container, { paddingTop: top }]}>
       <ScreenHeader title="Privacy policy" />
       <ScrollView
+        showsVerticalScrollIndicator={false}
         contentContainerStyle={[
           PrivacyPolicyScreenStyle.contentContainer,
           { paddingBottom: bottom + 40 }

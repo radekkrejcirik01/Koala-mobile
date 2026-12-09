@@ -10,13 +10,16 @@ import { APPEARANCES } from '@constants/APPEARANCES';
 
 export const ThemeSelect = () => {
   const ThemeSelectStyle = useThemeSelectStyle();
-  const { theme } = useTheme();
+  const { theme, isDark } = useTheme();
   const { colors } = theme;
 
   const { appearance } = useSelector((state: ReducerProps) => state.user);
 
   return (
-    <ScrollView contentContainerStyle={ThemeSelectStyle.container}>
+    <ScrollView
+      showsVerticalScrollIndicator={false}
+      contentContainerStyle={ThemeSelectStyle.container}
+    >
       <View>
         <FormIntro
           emoji="🎨"
@@ -27,7 +30,9 @@ export const ThemeSelect = () => {
         <View
           style={[
             ThemeSelectStyle.appearanceCard,
-            { backgroundColor: colors.surface }
+            {
+              backgroundColor: isDark ? colors.surface : colors.surface_200
+            }
           ]}
         >
           {APPEARANCES.map((item, index) => (

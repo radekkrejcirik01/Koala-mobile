@@ -83,7 +83,10 @@ export const DeleteAccountScreen = (): JSX.Element => {
   return (
     <View style={[DeleteAccountScreenStyle.container, { paddingTop: top }]}>
       <ScreenHeader title="Delete account" />
-      <ScrollView contentContainerStyle={{ paddingBottom: bottom + 30 }}>
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={{ paddingBottom: bottom + 30 }}
+      >
         <FormIntro
           emoji="🗑️"
           emojiBackgroundColor={theme.theme.colors.surface_200}

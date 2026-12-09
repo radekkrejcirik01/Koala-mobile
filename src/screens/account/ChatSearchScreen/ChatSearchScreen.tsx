@@ -60,7 +60,8 @@ export const ChatSearchScreen = ({
   const { friend } = route.params;
 
   const { id: userId } = useSelector((state: ReducerProps) => state.user.user);
-  const { colors } = useTheme().theme;
+  const { theme, isDark } = useTheme();
+  const { colors } = theme;
   const { top, bottom } = useSafeAreaInsets();
   const { jumpTo, jumpingId } = useJumpToMessage(friend);
 
@@ -167,7 +168,7 @@ export const ChatSearchScreen = ({
       <View
         style={[
           ChatSearchScreenStyle.inputView,
-          { backgroundColor: colors.surface }
+          { backgroundColor: isDark ? colors.surface : colors.surface_200 }
         ]}
       >
         <Text style={ChatSearchScreenStyle.inputIcon}>🔍</Text>

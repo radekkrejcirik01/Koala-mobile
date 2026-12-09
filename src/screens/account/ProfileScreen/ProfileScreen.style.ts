@@ -59,11 +59,5 @@ export const useProfileScreenStyle = createStyles((colors) => ({
     fontSize: 14,
     color: colors.textSecondary,
     fontWeight: '600'
-  },
-  footerText: {
-    marginTop: 30,
-    fontSize: 14,
-    textAlign: 'center',
-    color: colors.placeholder
   }
 }));
