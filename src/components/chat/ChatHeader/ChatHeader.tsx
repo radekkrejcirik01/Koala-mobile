@@ -1,5 +1,6 @@
 import React, { JSX, useCallback, useEffect, useState } from 'react';
-import { Text, TouchableOpacity, View } from 'react-native';
+import { Platform, Text, TouchableOpacity, View } from 'react-native';
+import { LiquidGlassView } from '@sbaiahmed1/react-native-blur';
 import { HapticFeedbackTypes, trigger } from 'react-native-haptic-feedback';
 import { useTheme } from '@hooks/useTheme';
 import { useChatHeaderStyle } from '@components/chat/ChatHeader/ChatHeader.style';
@@ -118,8 +119,25 @@ export const ChatHeader = ({
             onPressEmotion();
           }}
           accessibilityLabel="Share emotion"
+          style={ChatHeaderStyle.emotionButton}
         >
-          <EmotionIcon size={37} />
+          {/* Liquid Glass like the back button, Android's blur adds a grey
+              tint, so it gets the back button's translucent circle */}
+          {Platform.OS === 'ios' ? (
+            <LiquidGlassView
+              glassType="regular"
+              reducedTransparencyFallbackColor={theme.theme.colors.bubble}
+              style={ChatHeaderStyle.emotionGlass}
+            />
+          ) : (
+            <View
+              style={[
+                ChatHeaderStyle.emotionGlass,
+                { backgroundColor: theme.theme.colors.surface_200 }
+              ]}
+            />
+          )}
+          <EmotionIcon size={30} />
         </TouchableOpacity>
       )}
     </View>

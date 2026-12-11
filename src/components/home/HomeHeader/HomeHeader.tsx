@@ -1,20 +1,22 @@
 import React, { JSX } from 'react';
-import { TouchableOpacity, View } from 'react-native';
+import { Platform, TouchableOpacity, View } from 'react-native';
+import { LiquidGlassView } from '@sbaiahmed1/react-native-blur';
 import { useSelector } from 'react-redux';
 import { HapticFeedbackTypes, trigger } from 'react-native-haptic-feedback';
 import { useNavigation } from '@hooks/useNavigation';
+import { useTheme } from '@hooks/useTheme';
 import { HomeHeaderStyle } from '@components/home/HomeHeader/HomeHeader.style';
 import { RootStackNavigatorEnum } from '@navigation/RootNavigator/RootStackNavigator.enum';
 import { AccountStackNavigatorEnum } from '@navigation/StackNavigators/account/AccountStackNavigator.enum';
 import { ReducerProps } from '@store/index/index.props';
 import { TabHeader } from '@components/general/TabHeader/TabHeader';
 import { ProfilePhoto } from '@components/general/ProfilePhoto/ProfilePhoto';
-import { Icon } from '@components/general/Icon/Icon';
-import { IconEnum } from '@components/general/Icon/Icon.enum';
+import { AddFriendIcon } from '@components/friends/AddFriendIcon/AddFriendIcon';
 import { InvitesBadge } from '@components/home/InvitesBadge/InvitesBadge';
-import COLORS from '@constants/COLORS';
 
 export const HomeHeader = (): JSX.Element => {
+  const { theme } = useTheme();
+  const isGlass = Platform.OS === 'ios';
   const { navigateTo } = useNavigation(RootStackNavigatorEnum.AccountStack);
 
   const { name, profilePhoto } = useSelector(
@@ -43,9 +45,22 @@ export const HomeHeader = (): JSX.Element => {
             onPress={onPressFriends}
             activeOpacity={0.8}
             accessibilityLabel="Friends"
-            style={HomeHeaderStyle.addFriendsView}
+            style={
+              isGlass
+                ? HomeHeaderStyle.addFriendsGlassView
+                : HomeHeaderStyle.addFriendsView
+            }
           >
-            <Icon name={IconEnum.ADD_FRIEND} size={20} color={COLORS.BLACK} />
+            {/* Liquid Glass like the tab bar, Android's blur adds a grey
+                tint, so it keeps the white circle */}
+            {isGlass && (
+              <LiquidGlassView
+                glassType="regular"
+                reducedTransparencyFallbackColor={theme.colors.bubble}
+                style={HomeHeaderStyle.glass}
+              />
+            )}
+            <AddFriendIcon size={34} />
           </TouchableOpacity>
           <InvitesBadge />
         </View>

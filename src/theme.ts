@@ -46,23 +46,22 @@ const LIGHT_COLORS: ThemeColors = {
   error: '#B00020'
 };
 
-// An espresso black background like the splash screen, with neutral greys
-// for cards and text so only the background is warm
+// A pitch black background with iOS's neutral dark greys
 const DARK_COLORS: ThemeColors = {
   // White links, checkmarks and outlines on dark
   accent: COLORS.WHITE,
-  background: '#16120f',
-  surface: '#1e1e1e',
+  background: '#000000',
+  surface: '#1c1c1e',
   surface_200: '#ffffff1a',
   surface_300: '#ffffff33',
-  card: '#1e1e1e',
-  bubble: '#292929',
-  quote: '#1e1e1e',
+  card: '#1c1c1e',
+  bubble: '#2c2c2e',
+  quote: '#1c1c1e',
   text: COLORS.WHITE,
-  textSecondary: '#b8b8b8',
-  textTertiary: '#8f8f8f',
-  placeholder: '#666666',
-  border: '#383838',
+  textSecondary: '#aeaeb2',
+  textTertiary: '#8e8e93',
+  placeholder: '#636366',
+  border: '#38383a',
   error: '#cf6679'
 };
 

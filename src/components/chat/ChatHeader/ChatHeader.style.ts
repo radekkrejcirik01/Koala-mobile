@@ -1,8 +1,12 @@
+import { StyleSheet } from 'react-native';
 import { createStyles } from '@utils/general/createStyles';
 
 export const useChatHeaderStyle = createStyles((colors) => ({
   container: {
-    paddingHorizontal: 16,
+    // With the back button's own 5 margin, 15 from the edge
+    paddingLeft: 10,
+    // With the buttons' own 5 margin, 15 from the edges
+    paddingRight: 10,
     // Starts as far below the safe area as the Chats screen header
     paddingTop: 4,
     paddingBottom: 8,
@@ -35,5 +39,17 @@ export const useChatHeaderStyle = createStyles((colors) => ({
   usernameText: {
     fontSize: 12,
     color: colors.textSecondary
+  },
+  // As big as the back button, as far from the edge
+  emotionButton: {
+    width: 46,
+    height: 46,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 5
+  },
+  emotionGlass: {
+    ...StyleSheet.absoluteFillObject,
+    borderRadius: 23
   }
 }));

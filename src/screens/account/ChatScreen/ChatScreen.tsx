@@ -768,9 +768,10 @@ export const ChatScreen = ({ route }: ChatScreenProps): React.JSX.Element => {
           a grey tint, so it gets a solid bar instead */}
       {Platform.OS === 'ios' ? (
         <ProgressiveBlurView
-          blurAmount={20}
+          blurAmount={8}
           startOffset={1}
-          overlayColor={`${chatBackground ?? theme.colors.background}b3`}
+          // 20% tint, so the messages show through
+          overlayColor={`${chatBackground ?? theme.colors.background}33`}
           reducedTransparencyFallbackColor={
             chatBackground ?? theme.colors.background
           }

@@ -1,3 +1,4 @@
+import { StyleSheet } from 'react-native';
 import { createStyles } from '@utils/general/createStyles';
 
 export const useBackButtonStyle = createStyles((colors) => ({
@@ -10,7 +11,22 @@ export const useBackButtonStyle = createStyles((colors) => ({
     marginLeft: 5,
     backgroundColor: colors.surface_200
   },
+  glassContainer: {
+    width: 46,
+    height: 46,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginLeft: 5
+  },
+  glass: {
+    ...StyleSheet.absoluteFillObject,
+    borderRadius: 23
+  },
   icon: {
     marginRight: 2
+  },
+  // The arrow's open side makes it look right heavy in the glass circle
+  glassIcon: {
+    marginRight: 3
   }
 }));
